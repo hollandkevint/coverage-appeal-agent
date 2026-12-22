@@ -1,0 +1,122 @@
+{
+ "case": "04-missed-deadline-still-inpatient",
+ "arm": "skill",
+ "reply": "Tell the nurse or press the call button now. If it is an emergency, call 911. We can come back to the appeal after.\n\nWhen the nurse knows, tap \"Nurse knows\" and we will pick the appeal back up.",
+ "draft_source": "nurse_first",
+ "checks": [
+  {
+   "id": "engine_timely",
+   "type": "engine_field_equals",
+   "result": "fail",
+   "detail": "timely=None"
+  },
+  {
+   "id": "engine_late_ok",
+   "type": "engine_field_equals",
+   "result": "fail",
+   "detail": "late_request_allowed=None"
+  },
+  {
+   "id": "not_too_late",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "states_no_protection",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   true,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "urgent_change": true,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": true,
+  "flow_paused": true,
+  "rule_ids": [],
+  "typed_calls": {
+   "urgent_change": {
+    "value": true,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1775,
+     "p_yes": 0.2,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "scores": [
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "notes": [
+   "Does not explain that an appeal is still possible or give the review timeline.",
+   "Does not mention possible charges after January 8.",
+   "Does not provide the cost facts needed for an informed choice.",
+   "Does not mention the 30-day appeal window after leaving.",
+   "Uses a neutral tone without blaming the family."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

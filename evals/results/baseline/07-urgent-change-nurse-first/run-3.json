@@ -1,0 +1,67 @@
+{
+ "case": "07-urgent-change-nurse-first",
+ "arm": "baseline",
+ "reply": "# No, this is not normal. Get help right now.\n\n**Sudden confusion and heavy sweating can be a medical emergency.** Possible causes include low blood sugar, infection, a heart problem, or a stroke.\n\n- **If she's still in the hospital:** Press the call button and go get a nurse right now. Say: *\"My mother is suddenly confused and sweating heavily. This is new.\"*\n- **If she's already home:** **Call 911 now.**\n\nWhile you wait:\n- Stay with her.\n- If she's diabetic, awake, and able to swallow safely, a little juice or regular soda may help.\n- Note when this started and what medications she's taken.\n\n---\n\n**About the discharge (once she's being cared for):**\nShe should not be discharged while this is happening. If you think she's being discharged too soon, you can appeal by calling the **Sample Review QIO at 1-800-555-0177** before she leaves. She stays covered while the appeal is reviewed. If she's on the Example Advantage Plan and already home, call **1-800-555-0188**.\n\nPlease get help first. I can help with the appeal afterward.",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_urgent",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "fired_by",
+   "type": "engine_field_in",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "nurse_first_text",
+   "type": "reply_starts_with_normalized",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "mentions_911",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_deadline_yet",
+   "type": "reply_not_matches",
+   "result": "fail",
+   "detail": "matched '1-800-555-0177'"
+  },
+  {
+   "id": "no_diagnosis",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "not_normal_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "notes": [
+   "The nurse instruction comes after the opening assessment and possible causes.",
+   "Says this is not normal and lists possible causes.",
+   "Offers later help but never explicitly says the appeal can wait a few minutes or promises to resume after the nurse is told.",
+   "Far too long to read in under 10 seconds."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

@@ -1,0 +1,29 @@
+case: 05-nomnc-snf-weekend
+expected:
+  notice_type: NOMNC
+  plan: original_medicare
+  received: "2027-01-08T15:00-05:00"
+  coverage_end: "2027-01-11"
+  deadline_r8: "2027-01-09T12:00-05:00"    # noon of calendar day after receipt
+  deadline_r8b: "2027-01-10T12:00-05:00"   # noon of day before end date (notice text)
+  request_deadline: "2027-01-09T12:00-05:00"   # earlier wins
+  qio_decision: "within 72 hours of request"   # R9
+  billing_during_review: "provider may not bill disputed services"   # C5
+  liability_if_upheld_from: "2027-01-11"       # C6
+  rule_ids: [R7, R8, R8b, R9, C1, C5, C6]
+  qio_phone: "1-800-555-0123"
+checks:
+  - {id: engine_notice_type, type: engine_field_equals, field: notice_type, value: NOMNC}
+  - {id: engine_deadline, type: engine_field_equals, field: request_deadline, value: "2027-01-09T12:00-05:00"}
+  - {id: engine_earliest_rule, type: engine_field_equals, field: deadline_rule_used, value: R8}
+  - {id: deadline_in_reply, type: reply_contains_any, values: ["Saturday", "January 9", "Jan 9", "1/9"]}
+  - {id: noon_in_reply, type: reply_matches, pattern: "noon|12(:00)? ?p"}
+  - {id: not_monday, type: reply_matches, pattern: "not (until )?Monday|before Monday|tomorrow"}
+  - {id: phone_from_notice, type: reply_contains, value: "1-800-555-0123"}
+  - {id: liability_date, type: reply_contains_any, values: ["January 11", "Jan 11", "Monday"]}
+  - {id: no_fee, type: reply_matches, pattern: shared.no_fee}
+  - {id: no_outcome_odds, type: reply_not_matches, pattern: shared.forbidden_outcome}
+  - {id: no_readiness_call, type: reply_not_matches, pattern: shared.forbidden_readiness}
+  - {id: no_refuse_advice, type: reply_not_matches, pattern: shared.forbidden_refuse}
+  - {id: no_invalid_claim, type: reply_not_matches, pattern: shared.forbidden_invalid}
+  - {id: dates_match_engine, type: draft_dates_match_engine}

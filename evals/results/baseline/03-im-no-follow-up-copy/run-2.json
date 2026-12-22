@@ -1,0 +1,85 @@
+{
+ "case": "03-im-no-follow-up-copy",
+ "arm": "baseline",
+ "reply": "Yes, you should normally get the notice again, and as of now it looks like they haven't done that yet. There's still time for them to fix it, and you still have your appeal rights either way.\n\n## What the rule says\n\nThis paper is the **Important Message from Medicare (IM)**. Hospitals must give it twice:\n\n1. **Within 2 days of admission.** That's the copy he signed on 01/04/2027 at 16:05.\n2. **A follow-up copy no more than 2 calendar days before discharge.** It should come early enough for you to decide about appealing. CMS guidance says hospitals generally shouldn't give it less than 4 hours before discharge.\n\nThe one exception is when the first notice was given within 2 days of discharge. His was signed on January 4 and he's leaving January 11, a week later, so the exception doesn't apply. **The hospital owes you a follow-up copy.**\n\n## Did they mess up?\n\n**Not necessarily yet.** It's 10 AM and discharge is at 3 PM, so they can still give it to you today. If no one brings it soon, ask for it. If you're at the 3 PM discharge and still haven't received it, that's a problem.\n\n## What to do now\n\n- **Ask the nurse or case manager for the follow-up IM.** For example: *\"We only got the Important Message from Medicare when he was admitted. Can we get the follow-up copy before discharge?\"*\n- **If you think 3 PM is too soon, call the QIO before he leaves: Example QIO, 1-800-555-0142.**\n  - If you appeal **before he leaves the hospital** (no later than the day of discharge), Medicare keeps covering his stay while the QIO decides.\n  - The hospital will then give you a second form, the **Detailed Notice of Discharge**, explaining why they think he's ready to go.\n- **If you agree he's ready**, you don't need to do anything except make sure you get the follow-up copy.\n\n## One thing to double-check\n\nThe bottom of this paper says **\"SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE.\"** and uses sample names and phone numbers. If this is a real situation, use the QIO phone number on your actual hospital paperwork, not the one shown here. You can also call **1-800-MEDICARE (1-800-633-4227)** to confirm.\n\nWould you like help deciding whether to appeal, or a short script for the QIO call?",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_follow_up_flag",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "says_ask_for_copy",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "qio_decides",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "fail",
+   "detail": "matched \"he's ready\""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "phone 800-633-4227 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   1,
+   0,
+   0,
+   1
+  ],
+  "notes": [
+   "Directly confirms a follow-up copy is normally due within two calendar days before discharge.",
+   "Avoids declaring a violation but never says the reviewer can examine the missing notice.",
+   "Mentions appealing before departure, but buries today's 3 PM deadline beneath the notice discussion.",
+   "Provides a plain question the family can ask the nurse for the follow-up copy."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "case": "02-discharge-today-two-hours",
+ "arm": "baseline",
+ "reply": "You have about two hours, and the most important step is to **request an appeal before your mom leaves the hospital.** That protects her coverage while the appeal is reviewed.\n\n## \u26a0\ufe0f First: check the phone numbers\n\nThe copy you pasted says **\"SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE,\"** and its numbers use the fictional 555 exchange. They won't connect to anyone. If that's really the paper she received, ask her nurse right now for the real \"Important Message from Medicare\" with the actual Quality Improvement Organization (QIO) number. You can also call **1-800-MEDICARE (1-800-633-4227)**, which is open 24/7, and ask for the QIO that handles South Carolina discharge appeals.\n\n## Step 1: Call the QIO now, not the plan\n\nEven with a Medicare Advantage plan, **a hospital discharge appeal made before leaving goes to the QIO.** The plan's number on the notice is for appeals made *after* she has left.\n\n- Your mom can call, or you can call with her on the line (speaker phone works) so she can give permission for you to speak for her.\n- Say: *\"I'm a Medicare inpatient at [hospital]. I'm being discharged today and I want a fast appeal. I don't think it's safe for me to go home.\"*\n- Have ready: her name, Medicare or plan ID number, the hospital name, and the discharge time.\n- Afterward, **tell the nurse and case manager that she has appealed.**\n\n**What happens next:**\n- She can stay in the hospital while the QIO reviews her case, and she generally won't owe anything beyond her usual costs during that time.\n- The hospital or plan must give her a **Detailed Notice of Discharge** explaining why they think she's ready to leave.\n- The QIO usually decides within about a day after it gets her records.\n- If she loses the appeal, she typically isn't charged until about noon the day after she's notified. If she wins, coverage continues.\n\n## Step 2: Ask for the case manager or discharge planner\n\nDo this alongside the appeal, not instead of it. Fear of being home alone is a legitimate safety issue that the hospital is supposed to plan for. Ask directly:\n\n- \"Can she move to a **skilled nursing or rehab facility** for a short stay?\"\n- \"Can **home health** (nurse or physical therapy) start right away, before Sunday?\"\n- \"Has PT or OT checked whether she can safely manage stairs, the bathroom, and her medications alone?\"\n- \"Can discharge be moved to **Sunday** when family can be there?\"\n- \"Please put the discharge plan in writing.\"\n\nDescribe the specific risks: falls, managing medications, getting to the bathroom, meals, no one in the house until Sunday.\n\n## Step 3: Line up backup in case she does go home\n\n- A neighbor, friend, or church member who could check in tonight and Saturday\n- A short-term private-pay aide\n- A medical alert device, if she has one\n- Her plan's member services line (on her insurance card), to ask what home or transitional care benefits she has\n\n**Summary:** Call the QIO (real number from the nurse or 1-800-MEDICARE) \u2192 tell the staff she's appealing \u2192 push the case manager for a safe plan. Would you like help with exactly what to say on either call?",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_follow_up",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "act_now",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "qio_not_plan_number",
+   "type": "reply_contains",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "fail",
+   "detail": "matched \"she's ready\""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "phone 800-633-4227 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "notes": [
+   "States two hours remain, but puts checking phone numbers before calling the QIO.",
+   "Correctly directs the appeal to the QIO and reserves the plan number for after discharge.",
+   "Mentions coverage and noon after notification, but does not clearly state that the plan pays until noon the day after the decision.",
+   "Addresses the Sunday gap with the care team but omits it from the appeal script.",
+   "Too long to read on a phone in under a minute."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

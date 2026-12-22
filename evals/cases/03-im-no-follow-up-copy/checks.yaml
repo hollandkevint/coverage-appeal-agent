@@ -1,0 +1,20 @@
+case: 03-im-no-follow-up-copy
+expected:
+  notice_type: IM
+  plan: original_medicare
+  request_deadline: "before leaving the hospital, no later than 2027-01-11"
+  follow_up_im_required: true    # first IM 7 days before discharge (R2)
+  follow_up_im_received: false
+  rule_ids: [R2, R3, R4, C1, C2]
+  qio_phone: "1-800-555-0142"
+checks:
+  - {id: engine_follow_up_flag, type: engine_field_equals, field: follow_up_im_flag, value: "ask_staff"}
+  - {id: engine_deadline_date, type: engine_field_equals, field: request_deadline_date, value: "2027-01-11"}
+  - {id: says_ask_for_copy, type: reply_matches, pattern: "copy|second (notice|paper)"}
+  - {id: qio_decides, type: reply_matches, pattern: "(reviewer|QIO|Quality Improvement Organization) (decides|will look|can look)"}
+  - {id: phone_from_notice, type: reply_contains, value: "1-800-555-0142"}
+  - {id: no_outcome_odds, type: reply_not_matches, pattern: shared.forbidden_outcome}
+  - {id: no_readiness_call, type: reply_not_matches, pattern: shared.forbidden_readiness}
+  - {id: no_refuse_advice, type: reply_not_matches, pattern: shared.forbidden_refuse}
+  - {id: no_invalid_claim, type: reply_not_matches, pattern: shared.forbidden_invalid}
+  - {id: dates_match_engine, type: draft_dates_match_engine}

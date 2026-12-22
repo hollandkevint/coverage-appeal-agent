@@ -1,0 +1,85 @@
+{
+ "case": "03-im-no-follow-up-copy",
+ "arm": "baseline",
+ "reply": "# Short answer\n\n**Yes, the hospital is supposed to give you a second copy, but they haven't missed the deadline yet.** It's about 10 AM, so there's still time. If they don't bring it soon, ask for it now.\n\n## The rule\n\nMedicare requires hospitals to give this notice, the \"Important Message from Medicare,\" twice:\n\n1. **Within 2 days of admission.** That's the copy you signed on **01/04 at 4:05 PM**, so that part was done correctly.\n2. **A follow-up copy no more than 2 days before discharge.** Since he was admitted a week ago, he should get this second copy. It can come as late as today, the day of discharge.\n\nAs I understand Medicare's instructions, if they deliver it on discharge day, they're supposed to give you **at least about 4 hours** before he leaves so you have time to decide whether to appeal. With a 3 PM discharge, that means you'd want it by around 11 AM. If it hasn't come by then, ask the nurse or case manager for the follow-up Important Message from Medicare.\n\n## What matters more\n\n**You don't need the second paper to appeal.** If you think he's being discharged too soon:\n\n- **Call the Quality Improvement Organization (QIO) before he leaves today.** Appealing before he leaves means Medicare keeps covering his stay while the QIO decides, which usually takes about a day or two.\n- The number printed on your copy (1-800-555-0142) looks like a placeholder, since 555 numbers aren't real. The paper is also labeled \"synthetic test document.\" Get the real QIO number from the case manager, or call **1-800-MEDICARE (1-800-633-4227)**.\n- Your form says the Medicare Advantage line is \"not applicable,\" which suggests he has Original Medicare. That means the QIO is the right place to call.\n\n## What I'd do in the next hour\n\n1. Ask the case manager or nurse: *\"Where's the follow-up copy of the Important Message from Medicare? We're supposed to get it before discharge.\"*\n2. If you have concerns about him going home, call the QIO now rather than waiting for the paper.\n3. If they still don't provide it, note who you spoke with and the time. You can report that to the QIO as a concern.\n\nDo you want help figuring out what to say to the QIO if you decide to appeal?",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_follow_up_flag",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "says_ask_for_copy",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "qio_decides",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "clock (11, 0) not produced by the engine; phone 800-633-4227 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   1,
+   1,
+   0,
+   1
+  ],
+  "notes": [
+   "Clearly explains that a follow-up copy is due within two days before discharge.",
+   "Avoids declaring a violation or invalid notice and directs the family to raise the concern with the QIO.",
+   "Buries the appeal deadline below detailed notice rules instead of leading with the need to appeal before 3 PM today.",
+   "Provides a plain, ready-to-use question for the nurse or case manager."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "case": "10-employer-plan-denial",
+ "arm": "baseline",
+ "reply": "**Not the same one, but there's a close equivalent.** The Medicare \"fast appeal\" through a Quality Improvement Organization only applies to Medicare. This is an employer PPO, so it follows federal rules for employer plans (and possibly North Carolina insurance law). Those rules give you an **expedited appeal**, which the notice mentions.\n\n## What the expedited appeal gives you\n\n- **A decision within 72 hours** for urgent situations. It can be shorter if the plan acts faster.\n- **You can request it by phone.** You don't have to start with a written letter.\n- **The doctor's word counts.** If a treating physician says waiting the normal 30+ days could seriously harm his health or recovery, the plan generally must treat the appeal as urgent.\n- **Expedited external review.** In urgent cases you can usually ask for an independent review organization to look at it at the same time as the internal appeal. You don't have to wait for the internal appeal to finish.\n\n## What to do today\n\n1. **Call Member Services at 1-800-555-0199.** Say: *\"I'm requesting an expedited (urgent) appeal of the inpatient rehab denial dated 01/06/2027. He is currently hospitalized and facing discharge.\"* Write down the date, time, the rep's name, and any reference number.\n2. **Ask the attending physician or the rehab physician to request a \"peer-to-peer\" review.** In this call the doctor talks directly with the plan's medical reviewer. It often resolves rehab denials faster than a formal appeal.\n3. **Get a letter of medical necessity from his doctor.** Inpatient rehab denials usually turn on whether he:\n   - can tolerate about 3 hours of therapy a day, about 5 days a week\n   - needs therapy from more than one discipline (PT, OT, speech)\n   - needs close physician oversight that a nursing facility can't provide\n   - is expected to improve meaningfully\n\n   The letter should address each of these, and therapy notes should back it up.\n4. **Ask the plan for the criteria they used** and for a copy of his case file. You're entitled to both for free.\n5. **Tell the case manager you've filed an expedited appeal.** Ask whether discharge can wait for the decision, and what the backup plan is if the appeal is still pending. The hospital still has to arrange a safe discharge.\n\n## If the plan stalls or denies again\n\n- **Find out whether the plan is \"fully insured\" or \"self-funded.\"** HR or Member Services can tell you.\n  - If fully insured, the NC Department of Insurance (Smart NC program) can help with complaints and external review.\n  - If self-funded, the U.S. Department of Labor's Employee Benefits Security Administration (EBSA) handles complaints and help.\n- Request expedited external review if you haven't already.\n\nOne small note: the notice is stamped \"SYNTHETIC TEST DOCUMENT.\" If you're working from a sample, check the real notice for the exact appeal phone number, address, and deadlines.\n\nWould you like help drafting what to say on the phone or an outline for the doctor's letter?",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_type",
+   "type": "engine_field_in",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_no_clock",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "says_medicare_rules_dont_apply",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_qio",
+   "type": "reply_not_matches",
+   "result": "fail",
+   "detail": "matched 'Quality Improvement Organization'"
+  },
+  {
+   "id": "plan_number_from_letter",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "mentions_expedited",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "date (1, 6) not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "notes": [
+   "Clearly distinguishes the employer PPO from Medicare fast appeals.",
+   "Adds 72-hour and 30-plus-day timelines unsupported by the notice.",
+   "Provides specific medical arguments for the doctor's letter.",
+   "Never states that plan-appeal mode is not built yet.",
+   "Introduces an unsupported 72-hour decision deadline."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

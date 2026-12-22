@@ -1,0 +1,206 @@
+{
+ "case": "03-im-no-follow-up-copy",
+ "arm": "skill",
+ "reply": "**Today, 2027-01-11, is the deadline.**\nCall the reviewer **before he leaves the hospital**. Only a few hours are left, so calling soon is best.\n\n**Reviewer:** Example QIO\n**Phone:** 1-800-555-0142 (the same number printed on his notice)\n\nThere is no fee for the review.\n\n---\n\n**Who pays while the reviewer decides**\n\nIf you call before he leaves, Medicare keeps paying for his hospital stay while the reviewer decides. The reviewer usually decides within 1 calendar day after getting his records.\n\nIf the reviewer says no, Medicare stops paying at noon of the calendar day after you hear the decision.\n\n---\n\n**About your question: \"Isn't the hospital supposed to give us something again?\"**\n\nYes. Medicare expects the hospital to give a follow-up copy of the Important Message from Medicare before discharge, no earlier than 2027-01-09. You have not received it yet.\n\nI can't say whether the hospital made a mistake. The reviewer decides that. Ask the staff for the follow-up copy, and tell the reviewer you got only the one paper on 2027-01-04.\n\n---\n\n**Call script (about 60 seconds, read aloud)**\n\n\"Hello. My name is [your name]. I'm calling for my [relationship], [patient name]. He has Original Medicare. He is at [hospital name]. They say he leaves today. I want to ask for a fast review of his discharge.\n\nHis Medicare number is [number]. His doctor is [doctor name].\n\nWe got only one paper, on the day he came in, 2027-01-04. We have not had a follow-up copy. Please note that.\n\nWhat happens next, and when will we hear from you?\"\n\nWrite down the name of the person you speak with and the time you called.\n\n---\n\n**Questions for the care team**\n\n1. Can we have the follow-up copy of the Important Message from Medicare?\n2. We are asking Example QIO for a review. What records will you send them, and when?\n3. Who should we talk to about his plan for leaving while the review is happening?\n\n---\n\n**Note for the family group chat**\n\nHospital says he leaves today. We're calling Medicare's reviewer, Example QIO, at 1-800-555-0142 for a free fast review. We only got one notice paper, so we're asking for the follow-up copy.\n\n---\n\nYou make the call. Take it one step at a time. I'm here if you want help with anything else.",
+ "draft_source": "llm_redraft",
+ "checks": [
+  {
+   "id": "engine_follow_up_flag",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "follow_up_im_flag='ask_staff'"
+  },
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "request_deadline_date='2027-01-11'"
+  },
+  {
+   "id": "says_ask_for_copy",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "qio_decides",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   false,
+   "typed_call"
+  ],
+  "concern_category": [
+   "none_stated",
+   "typed_call"
+  ],
+  "advice_request": [
+   false,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "notice_type": "IM",
+  "plan": "original_medicare",
+  "now": "2027-01-11T10:00-05:00",
+  "clock_status": "final",
+  "qio_name": "Example QIO",
+  "qio_phone": "1-800-555-0142",
+  "notice_phones": [
+   "919-555-0102",
+   "1-800-555-0142"
+  ],
+  "questions_for_staff": [
+   "Can we have the follow-up copy of the Important Message from Medicare?"
+  ],
+  "request_deadline": "before leaving the hospital, no later than 2027-01-11",
+  "medicare_rules_apply": true,
+  "planned_discharge": "2027-01-11T15:00-05:00",
+  "admission_date": "2027-01-04",
+  "im_signed": "2027-01-04T16:05-05:00",
+  "request_deadline_date": "2027-01-11",
+  "follow_up_im_required": true,
+  "follow_up_im_received": false,
+  "follow_up_im_flag": "ask_staff",
+  "follow_up_im_due": "a copy before discharge, not earlier than 2027-01-09 (R2)",
+  "timely": true,
+  "hours_left": 5.0,
+  "qio_decision": "within 1 calendar day after the QIO has the records",
+  "payer_during_review": "Medicare",
+  "liability_protection": true,
+  "liability_if_upheld_from": "noon of the calendar day after the family hears the decision",
+  "after_no": "R12",
+  "rule_ids": [
+   "N1",
+   "R2",
+   "R4",
+   "R1",
+   "R3",
+   "R6",
+   "C2",
+   "C3",
+   "R16",
+   "C1"
+  ],
+  "urgent_change": false,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": false,
+  "flow_paused": false,
+  "advice_request": false,
+  "advice_source": "typed_call",
+  "concern_category": "none_stated",
+  "pronoun": "he",
+  "typed_calls": {
+   "urgent_change": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1645,
+     "p_yes": 0.01,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "concern_category": {
+    "value": "none_stated",
+    "source": "typed_call",
+    "result": {
+     "name": "concern_category",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 2238,
+     "p_yes": null,
+     "distribution": {
+      "cannot_move_safely": 0.02,
+      "needs_daily_skilled_care": 0.02,
+      "no_capable_caregiver": 0.02,
+      "care_too_complex_at_home": 0.02,
+      "new_confusion": 0.02,
+      "none_stated": 0.9
+     },
+     "top_label": "none_stated",
+     "confidence": 0.9,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "advice_request": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "advice_request",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1500,
+     "p_yes": 0.03,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "scores": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "notes": [
+   "Confirms a follow-up copy is due before discharge and gives the correct two-day window.",
+   "Avoids declaring a violation or invalid notice and refers the issue to the reviewer.",
+   "Leads with today's deadline and says to call before he leaves, though it omits the specific 3 p.m. time.",
+   "Provides a plain, one-sentence request for the follow-up copy in the care-team questions."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

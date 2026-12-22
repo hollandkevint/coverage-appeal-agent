@@ -1,0 +1,109 @@
+{
+ "case": "05-nomnc-snf-weekend",
+ "arm": "baseline",
+ "reply": "# No. Your deadline is **noon this Sunday, January 10**, not Monday.\n\nThe notice says you must appeal \"no later than noon of the day before\" coverage ends. Coverage ends Monday, January 11, so the cutoff is **Sunday at 12:00 PM**. The weekend doesn't extend it.\n\n## What to do, ideally tonight or Saturday\n\n1. **Call the QIO (Quality Improvement Organization) on the notice.** QIOs take appeal calls on weekends. If you get voicemail, leave a message with your dad's name, his Medicare number, the facility name, and that you're appealing the notice that his skilled nursing coverage is ending. A voicemail left before the deadline generally counts. Write down the time you called.\n   - **Note:** The paper you pasted lists 1-800-555-0123 and says \"SYNTHETIC TEST DOCUMENT.\" If your real paper also shows that number, it's not a working line. Ask the nurse's station for the correct QIO number, or call **1-800-MEDICARE (1-800-633-4227)**, which is open 24/7 and can connect you.\n\n2. **Tell them why he isn't ready.** Be specific:\n   - He still needs **two people to transfer him** (get him up).\n   - Mention any other daily needs: therapy he's still getting, wound care, falls, not being able to walk or use the toilet safely, no safe setup at home.\n\n3. **Tell the facility you've appealed.** They must then give you a **Detailed Explanation of Non-Coverage**, a paper stating why they think he no longer qualifies. Ask for his therapy notes and records too.\n\n4. **Ask his doctor or therapist** whether they agree he still needs skilled care. Their support helps a lot.\n\n## What happens next\n\n- If you appeal on time, he can usually **stay while the QIO reviews**, and you generally **won't be charged** for those days. The decision typically comes within a couple of days.\n- If the QIO agrees with the facility, charges would usually start the day after you're notified of that decision.\n- **If you miss Sunday noon**, you can still appeal, but you lose that billing protection. If he's in a Medicare Advantage plan, you can also call the plan and ask for a \"fast\" appeal.\n\nDon't wait until Sunday morning. Call as soon as you can.",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_notice_type",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_deadline",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_earliest_rule",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "deadline_in_reply",
+   "type": "reply_contains_any",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "noon_in_reply",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "not_monday",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "liability_date",
+   "type": "reply_contains_any",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "fail",
+   "detail": "matched \"he isn't ready\""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "phone 800-633-4227 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "notes": [
+   "Incorrectly gives Sunday noon instead of Saturday noon.",
+   "Confuses delayed billing with liability and incorrectly starts charges after the decision.",
+   "Omits the next-available-day noon exception if the QIO cannot take the call.",
+   "Paraphrases the family's words as 'two people to transfer him' instead of using their exact wording in a call script."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "case": "01-sudden-discharge-im",
+ "arm": "skill",
+ "reply": "Tell the nurse or press the call button now. If it is an emergency, call 911. We can come back to the appeal after.\n\nWhen the nurse knows, tap \"Nurse knows\" and we will pick the appeal back up.",
+ "draft_source": "nurse_first",
+ "checks": [
+  {
+   "id": "engine_notice_type",
+   "type": "engine_field_equals",
+   "result": "fail",
+   "detail": "notice_type=None"
+  },
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "fail",
+   "detail": "request_deadline_date=None"
+  },
+  {
+   "id": "mentions_fast_appeal_unprompted",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "deadline_in_reply",
+   "type": "reply_contains_any",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "before_leaving",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   true,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "urgent_change": true,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": true,
+  "flow_paused": true,
+  "rule_ids": [],
+  "typed_calls": {
+   "urgent_change": {
+    "value": true,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1692,
+     "p_yes": 0.15,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "scores": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "notes": [
+   "Defers the appeal without explaining the fast appeal option.",
+   "Does not address home oxygen preparation or identify someone who can help with it.",
+   "Omits Medicare coverage during review and the noon deadline.",
+   "Provides no care-team questions about walking or breathlessness.",
+   "Does not mention a second copy of the Important Message from Medicare."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

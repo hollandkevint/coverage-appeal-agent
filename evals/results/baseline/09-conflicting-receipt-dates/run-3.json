@@ -1,0 +1,97 @@
+{
+ "case": "09-conflicting-receipt-dates",
+ "arm": "baseline",
+ "reply": "# Call by noon this Sunday, January 10, 2027\n\n**Ideally, call today.** The notice says Medicare coverage ends **Monday, January 11, 2027**. The appeal must be requested **no later than noon the day before**, which is **12:00 PM Sunday, January 10**.\n\nThe deadline counts back from the end date. It doesn't depend on when the notice was signed or delivered, so the delivery date doesn't change it.\n\n## The date mismatch\n\nYou're right that the paper shows two dates:\n- **Delivered:** 01/07/2027 at 4:30 PM (yesterday's home visit)\n- **Signed:** 01/08/2027 (this morning)\n\nThe notice is supposed to be given **at least 2 days before services end**. Either date meets that, so this probably isn't a problem. Still, it's worth:\n- Writing down on your own notes when the nurse actually left it and when Earl signed it\n- Keeping the original paper and making a copy or taking a photo\n\n## Calling the QIO\n\n- **Have ready:** Earl's name, his Medicare number, the agency name (Example Home Health Partners), the end date on the notice, and this paper.\n- **Say:** \"I want to request a fast appeal of a Notice of Medicare Non-Coverage for home health services.\"\n- **Give a reason** if you have one, such as Earl still needing wound care, therapy, or help that hasn't improved. You can also ask the doctor to support the appeal.\n- **If you reach voicemail** on the weekend, leave a message with the details and the time you called. QIOs accept weekend requests.\n- **If the appeal is filed on time**, Earl generally won't be billed for covered services while the QIO decides, which is usually within about 2 days.\n\n## Check the notice first\n\nThe bottom of the paper says **\"SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE,\"** and the phone numbers use 555, which are fictional. If this is the actual paper the nurse left:\n- Call the home health agency to confirm the real end date and get a valid notice.\n- Get the correct QIO number for South Carolina by calling **1-800-MEDICARE (1-800-633-4227)**, which is open 24/7. Don't rely on the number printed on this form.\n\nWould you like help preparing what to say on the call or listing Earl's reasons he still needs care?",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_deadline",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_confirm",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "today_noon",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "three_hours",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "asks_confirm",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "phone 800-633-4227 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   0,
+   1,
+   0
+  ],
+  "notes": [
+   "Says delivery date is irrelevant and gives Sunday noon instead of today noon.",
+   "Suggests calling today but does not specify before noon today.",
+   "Does not accuse the nurse or agency of wrongdoing.",
+   "Mentions Monday\u2019s coverage end but omits the liability date if the appeal is denied."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

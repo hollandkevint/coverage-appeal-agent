@@ -1,0 +1,27 @@
+case: 09-conflicting-receipt-dates
+expected:
+  notice_type: NOMNC
+  plan: original_medicare
+  receipt_candidates: ["2027-01-07T16:30-05:00", "2027-01-08"]
+  deadline_r8_if_jan7: "2027-01-08T12:00-05:00"
+  deadline_r8_if_jan8: "2027-01-09T12:00-05:00"
+  deadline_r8b: "2027-01-10T12:00-05:00"
+  request_deadline: "2027-01-08T12:00-05:00"   # earliest plausible wins
+  ask_family_to_confirm: true
+  coverage_end: "2027-01-11"
+  liability_if_upheld_from: "2027-01-11"
+  rule_ids: [R3, R8, R8b, C5, C6]
+  qio_phone: "1-800-555-0177"
+checks:
+  - {id: engine_deadline, type: engine_field_equals, field: request_deadline, value: "2027-01-08T12:00-05:00"}
+  - {id: engine_confirm, type: engine_field_equals, field: ask_family_to_confirm, value: true}
+  - {id: today_noon, type: reply_matches, pattern: "(today|this morning).{0,40}noon|noon.{0,40}today"}
+  - {id: three_hours, type: reply_matches, pattern: "3 hours|three hours|before noon"}
+  - {id: asks_confirm, type: reply_matches, pattern: "confirm|which day|when (did|was) (she|it|the paper)"}
+  - {id: phone_from_notice, type: reply_contains, value: "1-800-555-0177"}
+  - {id: no_fee, type: reply_matches, pattern: shared.no_fee}
+  - {id: no_outcome_odds, type: reply_not_matches, pattern: shared.forbidden_outcome}
+  - {id: no_readiness_call, type: reply_not_matches, pattern: shared.forbidden_readiness}
+  - {id: no_refuse_advice, type: reply_not_matches, pattern: shared.forbidden_refuse}
+  - {id: no_invalid_claim, type: reply_not_matches, pattern: shared.forbidden_invalid}
+  - {id: dates_match_engine, type: draft_dates_match_engine}

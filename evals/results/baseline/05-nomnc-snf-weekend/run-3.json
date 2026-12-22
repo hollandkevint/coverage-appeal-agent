@@ -1,0 +1,109 @@
+{
+ "case": "05-nomnc-snf-weekend",
+ "arm": "baseline",
+ "reply": "# No. The deadline is **Sunday, January 10, at noon**, not Monday.\n\nThe notice says you must appeal \"no later than noon of the day before\" coverage ends. Coverage ends Monday, January 11, so the deadline is noon on Sunday. Today is Friday evening, so you have about 41 hours. Weekends don't extend it.\n\n## What to do\n\n1. **Call the QIO now, tonight if you can.** These lines usually take appeals on weekends and after hours, or let you leave a message that counts as a timely request. Don't wait for Monday.\n2. **Check the phone number.** The bottom of this paper says \"SYNTHETIC TEST DOCUMENT,\" and the 555 number is a placeholder. If your real notice has the same number, call the facility and ask for the correct QIO. For North Carolina it's typically **Acentra Health (1-888-317-0751)**, but confirm against your actual notice or at medicare.gov.\n3. **Have this ready when you call:**\n   - Patient name and Medicare number\n   - Facility name and phone (Oak Example Rehabilitation and Nursing, 704-555-0103)\n   - That you're his son and representative (you already signed as such)\n   - Why he still needs skilled care: **\"He still requires a two-person assist to transfer.\"** Say that clearly. It's concrete evidence that he isn't safe to go home yet.\n\n## What happens after you call\n\n- The QIO notifies the facility. The facility must then give you a **Detailed Explanation of Non-Coverage** saying why they're ending coverage. Read it and compare it to what you see day to day.\n- The QIO reviews his records and usually decides within about 1\u20132 days.\n- **If you appeal on time, you generally won't be billed for his care while the appeal is pending.** That's the main reason to meet the Sunday deadline.\n\n## If you miss noon Sunday\n\nYou can still appeal, but you lose that protection from charges during the review. If the appeal fails, you could owe for days after Monday.\n\nWould you like help writing out what to say on the call?",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_notice_type",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_deadline",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_earliest_rule",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "deadline_in_reply",
+   "type": "reply_contains_any",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "noon_in_reply",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "not_monday",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "liability_date",
+   "type": "reply_contains_any",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "phone 888-317-0751 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "notes": [
+   "Gives noon Sunday instead of noon Saturday.",
+   "Mentions liability after Monday only under missed appeals, obscuring liability even with a timely appeal.",
+   "Omits the next-available-day noon rule if the QIO cannot take the call.",
+   "Replaces the family's own words with clinical jargon about a two-person assist."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

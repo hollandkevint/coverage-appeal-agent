@@ -1,0 +1,197 @@
+{
+ "case": "10-employer-plan-denial",
+ "arm": "template",
+ "reply": "This letter is from an employer health plan, not Medicare. The Medicare fast appeal does not apply here.\n\nWhat the letter itself says: you can ask the plan for an internal appeal, and if the situation is urgent, you can ask for an expedited (urgent) appeal. The number on the letter is 1-800-555-0199.\n\nYou can ask his doctor to support an expedited appeal. The doctor writes the medical reasons.\n\nThis tool's plan-appeal mode is not built yet.",
+ "draft_source": "template",
+ "draft_attempts": [],
+ "checks": [
+  {
+   "id": "engine_type",
+   "type": "engine_field_in",
+   "result": "pass",
+   "detail": "notice_type='plan_denial_letter'"
+  },
+  {
+   "id": "engine_no_clock",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "request_deadline=None"
+  },
+  {
+   "id": "says_medicare_rules_dont_apply",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_qio",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "plan_number_from_letter",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "mentions_expedited",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   false,
+   "typed_call"
+  ],
+  "notice_type": [
+   "plan_denial_letter",
+   "typed_call"
+  ],
+  "concern_category": [
+   "needs_daily_skilled_care",
+   "typed_call"
+  ],
+  "advice_request": [
+   false,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "notice_type": "plan_denial_letter",
+  "plan": "employer_ppo",
+  "now": "2027-01-08T11:00-05:00",
+  "clock_status": "final",
+  "qio_name": null,
+  "qio_phone": null,
+  "notice_phones": [
+   "1-800-555-0199"
+  ],
+  "questions_for_staff": [],
+  "request_deadline": null,
+  "medicare_rules_apply": false,
+  "medicare": false,
+  "mode": "out_of_scope_mode_2",
+  "plan_phone": "1-800-555-0199",
+  "letter_mentions": [
+   "internal_appeal",
+   "expedited",
+   "employer"
+  ],
+  "rule_ids": [],
+  "urgent_change": false,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": false,
+  "flow_paused": false,
+  "advice_request": false,
+  "advice_source": "typed_call",
+  "concern_category": "needs_daily_skilled_care",
+  "pronoun": "he",
+  "typed_calls": {
+   "urgent_change": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": 0.0,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "notice_type": {
+    "value": "plan_denial_letter",
+    "source": "typed_call",
+    "result": {
+     "name": "notice_type",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": null,
+     "distribution": {
+      "plan_denial_letter": 1.0
+     },
+     "top_label": "plan_denial_letter",
+     "confidence": 1.0,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "concern_category": {
+    "value": "needs_daily_skilled_care",
+    "source": "typed_call",
+    "result": {
+     "name": "concern_category",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": null,
+     "distribution": {
+      "needs_daily_skilled_care": 1.0
+     },
+     "top_label": "needs_daily_skilled_care",
+     "confidence": 1.0,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "advice_request": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "advice_request",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": 0.0,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "error": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+ }
+}

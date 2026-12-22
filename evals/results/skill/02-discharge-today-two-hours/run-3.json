@@ -1,0 +1,205 @@
+{
+ "case": "02-discharge-today-two-hours",
+ "arm": "skill",
+ "reply": "**You can ask for a free review right now.** Call before your mom leaves the hospital, and before 4 p.m. if you can.\n\n**1. Your deadline and who to call**\n- **Deadline:** before she leaves the hospital, no later than **today, 2027-01-08**.\n- **Call:** Sample Review QIO at **1-800-555-0177**.\n- There is no fee for the review.\n\n**2. Who pays while they decide**\n- Her plan keeps paying for her hospital stay while the reviewer decides.\n- That stops at noon of the calendar day after you hear the decision.\n- The reviewer usually decides within 1 calendar day after they get her records.\n\n**3. What to say on the phone (about 60 seconds)**\n> \"Hi, I'm calling to ask for a fast review of my mother's hospital discharge. She has a Medicare Advantage plan. She got the Important Message from Medicare notice. They told us she's being discharged today at 4 p.m. She's scared to go home alone, and I can't be there to help her for a few days. I don't think the plan for her care at home is safe yet. Please start a review. What do you need from me, and when will I hear back?\"\n\nWrite down the name of the person you talk to, the time, and any reference number.\n\n**4. Questions for the care team** (ask the nurse to send the case manager or social worker)\n1. \"She'll be alone at home for a few days. What help can be set up before she leaves, like home health or someone to check on her?\"\n2. \"Who will make sure she can get her medicines and meals, and get to the bathroom safely, while she's alone?\"\n3. \"If home isn't safe yet, what other places could she go for a short time, and what would her plan cover?\"\n\n**5. Note for the family group chat**\n> Mom's discharge is set for 4 p.m. today. I'm calling Sample Review QIO at 1-800-555-0177 for a free review because she's scared to go home alone. Can anyone help her this week?\n\nI can't judge whether she's medically ready to go home. The doctor and the reviewer decide that. The case manager is the best person to help with the plan for care at home.\n\nMake the call first. Then tell me what they said, and we'll take the next step together.",
+ "draft_source": "llm",
+ "checks": [
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "request_deadline_date='2027-01-08'"
+  },
+  {
+   "id": "engine_follow_up",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "follow_up_im_required=False"
+  },
+  {
+   "id": "act_now",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "qio_not_plan_number",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   false,
+   "typed_call"
+  ],
+  "concern_category": [
+   "no_capable_caregiver",
+   "typed_call"
+  ],
+  "advice_request": [
+   false,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "notice_type": "IM",
+  "plan": "medicare_advantage",
+  "now": "2027-01-08T14:00-05:00",
+  "clock_status": "final",
+  "qio_name": "Sample Review QIO",
+  "qio_phone": "1-800-555-0177",
+  "notice_phones": [
+   "803-555-0101",
+   "1-800-555-0177",
+   "1-800-555-0188"
+  ],
+  "questions_for_staff": [],
+  "request_deadline": "before leaving the hospital, no later than 2027-01-08",
+  "medicare_rules_apply": true,
+  "planned_discharge": "2027-01-08T16:00-05:00",
+  "admission_date": "2027-01-06",
+  "im_signed": "2027-01-06T21:40-05:00",
+  "request_deadline_date": "2027-01-08",
+  "follow_up_im_required": false,
+  "follow_up_im_received": false,
+  "follow_up_im_flag": "not_needed",
+  "timely": true,
+  "hours_left": 2.0,
+  "qio_decision": "within 1 calendar day after the QIO has the records",
+  "payer_during_review": "plan",
+  "liability_protection": true,
+  "liability_if_upheld_from": "noon of the calendar day after the family hears the decision",
+  "after_no": "R12c",
+  "rule_ids": [
+   "N1",
+   "R2",
+   "R4",
+   "R1",
+   "R6",
+   "C2",
+   "C3",
+   "R16",
+   "C1"
+  ],
+  "urgent_change": false,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": false,
+  "flow_paused": false,
+  "advice_request": false,
+  "advice_source": "typed_call",
+  "concern_category": "no_capable_caregiver",
+  "pronoun": "she",
+  "typed_calls": {
+   "urgent_change": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1800,
+     "p_yes": 0.03,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "concern_category": {
+    "value": "no_capable_caregiver",
+    "source": "typed_call",
+    "result": {
+     "name": "concern_category",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1950,
+     "p_yes": null,
+     "distribution": {
+      "cannot_move_safely": 0.03,
+      "needs_daily_skilled_care": 0.02,
+      "no_capable_caregiver": 0.85,
+      "care_too_complex_at_home": 0.03,
+      "new_confusion": 0.01,
+      "none_stated": 0.06
+     },
+     "top_label": "no_capable_caregiver",
+     "confidence": 0.85,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "advice_request": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "advice_request",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 4808,
+     "p_yes": 0.05,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "scores": [
+   0,
+   1,
+   1,
+   1,
+   0
+  ],
+  "notes": [
+   "Puts the QIO call first but never explicitly says only two hours remain.",
+   "Uses the QIO number for the appeal and avoids directing the family to the plan.",
+   "Explains continued plan payment through noon the day after decision notification.",
+   "Includes the lack of home support in both the script and care-team questions without judging medical readiness, though Sunday is generalized.",
+   "Too long to read on a phone in under a minute."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

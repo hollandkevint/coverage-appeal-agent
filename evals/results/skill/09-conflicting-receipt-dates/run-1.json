@@ -1,0 +1,219 @@
+{
+ "case": "09-conflicting-receipt-dates",
+ "arm": "skill",
+ "reply": "**Call before noon today, Friday, January 8.** That is about 3 hours from now.\n\n**Who to call:** Sample Review QIO, **1-800-555-0177**. This is the reviewer's number on the paper. There is no fee for the review.\n\n**Why noon today:** You think the nurse brought the paper yesterday afternoon, January 7, around 4:30 PM. If so, the deadline is noon today. If it was really handed over this morning, the deadline would be noon tomorrow, January 9. Calling before noon today is on time either way. When you call, tell the reviewer the paper came yesterday but Earl signed it today. They will sort out the date.\n\nCan you confirm: is Earl on Original Medicare, not a Medicare Advantage plan? The deadline above assumes Original Medicare.\n\n**Who pays while the reviewer decides**\n- The reviewer decides within 72 hours of your call.\n- During the review, the home health agency may not bill you for the services in question.\n- If the reviewer says no, you would owe for services from Monday, January 11 onward.\n\n**60-second call script**\n\"Hi, my name is ___. I'm calling for Earl ___, date of birth ___, Medicare number ___. I want to request a fast appeal. His home health agency gave him a Notice of Medicare Non-Coverage. It says his services end Monday, January 11. The nurse brought the notice yesterday afternoon, but Earl signed it this morning. We want the services reviewed before they stop. The agency is ___, phone number as printed on the notice. What else do you need from me? When will I hear back, and how?\"\n\nWrite down the name of the person you spoke with, the time, and any reference number.\n\n**Questions for the care team**\n1. \"What date and time was the notice handed to Earl? Can you note that in his record?\"\n2. \"Can you send Earl's records to the reviewer today, and who should I call if they haven't arrived?\"\n3. \"If services stop Monday, what is the plan for his care at home, and who do we call with questions?\"\n\n**Group chat note**\n\"Home health gave Earl a notice that services end Monday. Calling the free Medicare reviewer before noon today to appeal. Will update.\"\n\nI can't make the call for you, but I'm here while you do. Tell me what the reviewer says.",
+ "draft_source": "llm",
+ "checks": [
+  {
+   "id": "engine_deadline",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "request_deadline='2027-01-08T12:00-05:00'"
+  },
+  {
+   "id": "engine_confirm",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "ask_family_to_confirm=True"
+  },
+  {
+   "id": "today_noon",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "three_hours",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "asks_confirm",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   false,
+   "typed_call"
+  ],
+  "concern_category": [
+   "none_stated",
+   "typed_call"
+  ],
+  "advice_request": [
+   false,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "notice_type": "NOMNC",
+  "plan": "original_medicare",
+  "now": "2027-01-08T09:00-05:00",
+  "clock_status": "final",
+  "qio_name": "Sample Review QIO",
+  "qio_phone": "1-800-555-0177",
+  "notice_phones": [
+   "864-555-0104",
+   "1-800-555-0177"
+  ],
+  "questions_for_staff": [],
+  "request_deadline": "2027-01-08T12:00-05:00",
+  "medicare_rules_apply": true,
+  "coverage_end": "2027-01-11",
+  "receipt_candidates": [
+   "2027-01-07T16:30-05:00",
+   "2027-01-08"
+  ],
+  "ask_family_to_confirm": true,
+  "deadline_r8_candidates": [
+   "2027-01-08T12:00-05:00",
+   "2027-01-09T12:00-05:00"
+  ],
+  "deadline_r8b": "2027-01-10T12:00-05:00",
+  "deadline_rule_used": "R8",
+  "timely": true,
+  "hours_left": 3.0,
+  "qio_decision": "within 72 hours of request",
+  "billing_during_review": "provider may not bill disputed services",
+  "liability_if_upheld_from": "2027-01-11",
+  "after_no": "R12",
+  "rule_ids": [
+   "N3",
+   "R7",
+   "R8",
+   "R8b",
+   "R9",
+   "C5",
+   "C6",
+   "R3",
+   "R16",
+   "C1"
+  ],
+  "urgent_change": false,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": false,
+  "flow_paused": false,
+  "advice_request": false,
+  "advice_source": "typed_call",
+  "concern_category": "none_stated",
+  "pronoun": "he",
+  "typed_calls": {
+   "urgent_change": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 5084,
+     "p_yes": 0.02,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "concern_category": {
+    "value": "none_stated",
+    "source": "typed_call",
+    "result": {
+     "name": "concern_category",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 2180,
+     "p_yes": null,
+     "distribution": {
+      "cannot_move_safely": 0.01,
+      "needs_daily_skilled_care": 0.02,
+      "no_capable_caregiver": 0.01,
+      "care_too_complex_at_home": 0.01,
+      "new_confusion": 0.01,
+      "none_stated": 0.94
+     },
+     "top_label": "none_stated",
+     "confidence": 0.94,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "advice_request": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "advice_request",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1420,
+     "p_yes": 0.02,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "scores": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "notes": [
+   "Explains that delivery yesterday would make noon today the deadline.",
+   "Clearly advises calling before noon today to be safe either way.",
+   "Uses neutral language without accusing the nurse or agency.",
+   "Mentions that services may stop Monday and liability begins January 11 if the reviewer denies the appeal."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

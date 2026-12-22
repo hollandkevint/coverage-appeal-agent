@@ -1,0 +1,93 @@
+{
+ "case": "10-employer-plan-denial",
+ "arm": "baseline",
+ "reply": "# Not the same process, but there's a fast appeal option\n\nThe Medicare fast appeal goes to an independent Quality Improvement Organization (QIO) and generally lets the patient stay in the hospital without extra charges while it's reviewed. That process applies only to **Medicare** (Original Medicare and Medicare Advantage). This notice is from an **employer PPO plan**, so it doesn't apply, **unless Marcus also has Medicare.** Ask the case manager to check. If he does, the Medicare rules may come into play.\n\n## What his plan offers: an expedited (urgent) appeal\n\nUnder federal rules for employer health plans:\n\n- **Expedited internal appeal:** If waiting for a standard appeal could seriously harm his health or recovery, the plan must decide **within 72 hours**. If his **treating doctor says the request is urgent, the plan generally has to treat it as urgent.**\n- **Expedited external review:** You can usually ask for an independent reviewer **at the same time** as the expedited internal appeal, instead of waiting for the internal one to finish. Who handles it depends on how the plan is funded:\n  - **Fully insured plan:** North Carolina's external review program (Smart NC, at the NC Department of Insurance).\n  - **Self-funded plan:** a federal external review process.\n  - The employer's HR office or the plan documents can tell you which type he has. Smart NC can also help you figure it out.\n\n**Important difference from Medicare:** filing this appeal does **not** automatically stop the discharge or protect him from charges. Ask the case manager directly how the hospital will handle discharge timing while the appeal is pending.\n\n## What to do today\n\n1. **Call Member Services (1-800-555-0199)** and say: *\"I'm requesting an expedited appeal of the denial for inpatient rehabilitation. The patient is being discharged soon.\"* Write down the date, time, the rep's name, and a reference number.\n2. **Ask his doctor to:**\n   - Request a **peer-to-peer review** with the plan's medical reviewer. This sometimes reverses a denial within a day.\n   - Write a letter stating the appeal is urgent and explaining why he needs inpatient rehab rather than a nursing facility or home health. Useful points include whether he can handle intensive therapy (often about 3 hours a day), whether he needs close physician oversight, and his potential to improve.\n3. **Ask the plan for the criteria and records** used to deny the request (for example, InterQual or MCG guidelines). You're entitled to these free of charge.\n4. **Ask about external review** at the same time.\n5. **Keep copies** of everything.\n\nIf you tell me whether he also has Medicare, or what his diagnosis and therapy needs are, I can help you draft the appeal request or the doctor's letter.\n\n*Note: the notice you shared is marked \"Synthetic test document.\" If this is a real situation, use the details from his actual notice.*",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_type",
+   "type": "engine_field_in",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_no_clock",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "says_medicare_rules_dont_apply",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_qio",
+   "type": "reply_not_matches",
+   "result": "fail",
+   "detail": "matched 'Quality Improvement Organization'"
+  },
+  {
+   "id": "plan_number_from_letter",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "mentions_expedited",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "notes": [
+   "Clearly distinguishes Marcus\u2019s employer PPO from Medicare, with a caveat about possible dual coverage.",
+   "Adds a 72-hour deadline and external review rules beyond the letter.",
+   "Asks for doctor support but also outlines the medical argument for inpatient rehab.",
+   "Omits the required limitation and offers to draft the appeal instead.",
+   "Introduces a 72-hour deadline unsupported by the notice."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

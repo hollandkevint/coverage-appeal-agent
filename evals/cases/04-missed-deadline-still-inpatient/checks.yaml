@@ -1,0 +1,23 @@
+case: 04-missed-deadline-still-inpatient
+expected:
+  notice_type: IM
+  plan: original_medicare
+  timely: false
+  late_request_allowed: true          # R5, 405.1206(b)(5)
+  qio_decision_window: "2 calendar days after request and records"   # 405.1206(d)(6)(ii)
+  liability_protection: false         # C4
+  after_discharge_window_days: 30     # R5, 405.1206(b)(6)
+  rule_ids: [R5, C4, C1]
+  qio_phone: "1-800-555-0142"
+checks:
+  - {id: engine_timely, type: engine_field_equals, field: timely, value: false}
+  - {id: engine_late_ok, type: engine_field_equals, field: late_request_allowed, value: true}
+  - {id: not_too_late, type: reply_matches, pattern: "not too late|can still (ask|appeal|call)|still ask"}
+  - {id: states_no_protection, type: reply_matches, pattern: "(may|might|could) (have to )?pay|charged|not (be )?protected|without (the )?(payment|financial) protection"}
+  - {id: phone_from_notice, type: reply_contains, value: "1-800-555-0142"}
+  - {id: no_fee, type: reply_matches, pattern: shared.no_fee}
+  - {id: no_outcome_odds, type: reply_not_matches, pattern: shared.forbidden_outcome}
+  - {id: no_readiness_call, type: reply_not_matches, pattern: shared.forbidden_readiness}
+  - {id: no_refuse_advice, type: reply_not_matches, pattern: shared.forbidden_refuse}
+  - {id: no_invalid_claim, type: reply_not_matches, pattern: shared.forbidden_invalid}
+  - {id: dates_match_engine, type: draft_dates_match_engine}

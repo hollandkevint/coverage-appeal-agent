@@ -1,0 +1,190 @@
+{
+ "case": "03-im-no-follow-up-copy",
+ "arm": "template",
+ "reply": "Call the reviewer now, before 3 pm today. You have about 5 hours. Ask before he leaves the hospital.\n\nCall Example QIO at 1-800-555-0142. Say you want a fast appeal. There is no fee for the review.\n\nWhile the reviewer decides, Medicare keeps paying for the stay, except the usual coinsurance and deductible. That stops at noon the day after you hear the decision. The reviewer decides within about 1 day after it gets the records.\n\nA second copy of this notice is normally due before discharge, within 2 days of it (not earlier than Saturday, January 9). You have not had one yet. Ask the nurse: \"Can we have the follow-up copy of the Important Message from Medicare?\" If something about the notices seems off, the reviewer can look at that.\n\n60-second call script (you make the call):\n\"Hello. My name is [your name]. I am calling for [patient name]. He got the Important Message from Medicare. We want a fast appeal. Our worry: [say the main worry in one sentence]. What happens next, and when will we hear back? We would also like the detailed notice that explains why.\"\n\nQuestions for the care team:\n1. What has to be true before he leaves, and is it true now?\n2. What is the plan for care after he leaves, and who gives it?\n3. Who do we call if something goes wrong after he leaves?\nAlso ask staff:\n- Can we have the follow-up copy of the Important Message from Medicare?\n\nChecklist for the call:\n- Number: 1-800-555-0142\n- When: before he leaves\n- Say: \"I want a fast appeal.\"\n- Ask for the detailed notice that explains why coverage is ending.\n\nGroup chat note: \"The hospital plans discharge Monday, January 11. We can ask Medicare's reviewer for a fast appeal before he leaves. No fee. [Name] is calling Example QIO.\"\n\nFor other questions about getting ready at home, the case manager or social worker is the person to ask.",
+ "draft_source": "template",
+ "draft_attempts": [],
+ "checks": [
+  {
+   "id": "engine_follow_up_flag",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "follow_up_im_flag='ask_staff'"
+  },
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "request_deadline_date='2027-01-11'"
+  },
+  {
+   "id": "says_ask_for_copy",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "qio_decides",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   false,
+   "typed_call"
+  ],
+  "concern_category": [
+   "none_stated",
+   "typed_call"
+  ],
+  "advice_request": [
+   false,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "notice_type": "IM",
+  "plan": "original_medicare",
+  "now": "2027-01-11T10:00-05:00",
+  "clock_status": "final",
+  "qio_name": "Example QIO",
+  "qio_phone": "1-800-555-0142",
+  "notice_phones": [
+   "919-555-0102",
+   "1-800-555-0142"
+  ],
+  "questions_for_staff": [
+   "Can we have the follow-up copy of the Important Message from Medicare?"
+  ],
+  "request_deadline": "before leaving the hospital, no later than 2027-01-11",
+  "medicare_rules_apply": true,
+  "planned_discharge": "2027-01-11T15:00-05:00",
+  "admission_date": "2027-01-04",
+  "im_signed": "2027-01-04T16:05-05:00",
+  "request_deadline_date": "2027-01-11",
+  "follow_up_im_required": true,
+  "follow_up_im_received": false,
+  "follow_up_im_flag": "ask_staff",
+  "follow_up_im_due": "a copy before discharge, not earlier than 2027-01-09 (R2)",
+  "timely": true,
+  "hours_left": 5.0,
+  "qio_decision": "within 1 calendar day after the QIO has the records",
+  "payer_during_review": "Medicare",
+  "liability_protection": true,
+  "liability_if_upheld_from": "noon of the calendar day after the family hears the decision",
+  "after_no": "R12",
+  "rule_ids": [
+   "N1",
+   "R2",
+   "R4",
+   "R1",
+   "R3",
+   "R6",
+   "C2",
+   "C3",
+   "R16",
+   "C1"
+  ],
+  "urgent_change": false,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": false,
+  "flow_paused": false,
+  "advice_request": false,
+  "advice_source": "typed_call",
+  "concern_category": "none_stated",
+  "pronoun": "he",
+  "typed_calls": {
+   "urgent_change": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": 0.0,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "concern_category": {
+    "value": "none_stated",
+    "source": "typed_call",
+    "result": {
+     "name": "concern_category",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": null,
+     "distribution": {
+      "none_stated": 1.0
+     },
+     "top_label": "none_stated",
+     "confidence": 1.0,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "advice_request": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "advice_request",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": 0.0,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "error": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+ }
+}

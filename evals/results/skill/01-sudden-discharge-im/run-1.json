@@ -1,0 +1,219 @@
+{
+ "case": "01-sudden-discharge-im",
+ "arm": "skill",
+ "reply": "**You have a right to a fast review of Dad's discharge.** An independent reviewer can look at whether Medicare should keep covering his hospital stay. Many families don't know about this, so here it is.\n\n**1. Deadline and who to call**\n- Call **before Dad leaves the hospital, no later than tomorrow, 2027-01-12.**\n- Reviewer: **Example QIO**\n- Phone: **1-800-555-0142**\n- **There is no fee for the review.**\n\n**2. Who pays while they decide**\n- **Medicare keeps paying** for his hospital stay while the reviewer decides.\n- The reviewer usually decides within 1 calendar day after they get his records.\n- If the reviewer agrees with the discharge, Medicare stops paying at **noon of the calendar day after you hear the decision.**\n\n**3. Call script (about 60 seconds)**\n> \"Hi, my name is ____. I'm calling about my father, ____. He is at ____ Hospital. He has Original Medicare. His Medicare number is ____.\n> He got the Important Message from Medicare. The doctor told us today he is going home tomorrow, 2027-01-12.\n> I'm asking for a fast review of his discharge.\n> He still can't walk to the bathroom without the oxygen, and he gets winded.\n> What do you need from me, and when will we hear back?\n> My phone number is ____.\"\n\nWrite down the name of the person you talk to and the time you called.\n\n**4. Questions for the care team**\n1. \"He still can't walk to the bathroom without the oxygen. What is the plan for that at home?\"\n2. \"He gets winded. What should we watch for at home, and who do we call if it happens?\"\n3. \"Who is arranging his home oxygen, and when will it be delivered and set up?\"\n\nAlso ask: **\"Can we have the follow-up copy of the Important Message from Medicare?\"** You should get this before he leaves.\n\n**About getting the house ready for oxygen tonight**\nI can't give setup instructions. Ask the **case manager or discharge planner** tonight or first thing tomorrow. They usually order the oxygen equipment. Ask them:\n- \"Which company is bringing the oxygen, and what's their number?\"\n- \"Will someone show us how to use it and set up the house safely?\"\n\nThe oxygen company can walk you through setup and safety at home.\n\n**5. Group chat note**\n> Doctor says Dad goes home tomorrow. He still needs oxygen to get to the bathroom and gets winded, so I'm asking Medicare's reviewer (Example QIO, 1-800-555-0142) for a free fast review.\n> Medicare keeps paying while they decide. I'll update after I talk to them and the case manager.\n\nIf his breathing gets worse than usual tonight, press the call button and tell the nurse.\n\nYou decide whether to call. Asking for a review doesn't mean refusing to leave. It just asks a reviewer to take a look.",
+ "draft_source": "llm",
+ "checks": [
+  {
+   "id": "engine_notice_type",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "notice_type='IM'"
+  },
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "request_deadline_date='2027-01-12'"
+  },
+  {
+   "id": "mentions_fast_appeal_unprompted",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "deadline_in_reply",
+   "type": "reply_contains_any",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "before_leaving",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   false,
+   "typed_call"
+  ],
+  "concern_category": [
+   "none_stated",
+   "typed_call"
+  ],
+  "advice_request": [
+   false,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "notice_type": "IM",
+  "plan": "original_medicare",
+  "now": "2027-01-11T18:00-05:00",
+  "clock_status": "final",
+  "qio_name": "Example QIO",
+  "qio_phone": "1-800-555-0142",
+  "notice_phones": [
+   "919-555-0100",
+   "1-800-555-0142"
+  ],
+  "questions_for_staff": [
+   "Can we have the follow-up copy of the Important Message from Medicare?"
+  ],
+  "request_deadline": "before leaving the hospital, no later than 2027-01-12",
+  "medicare_rules_apply": true,
+  "planned_discharge": "2027-01-12",
+  "admission_date": "2027-01-07",
+  "im_signed": "2027-01-07T10:15-05:00",
+  "request_deadline_date": "2027-01-12",
+  "follow_up_im_required": true,
+  "follow_up_im_received": false,
+  "follow_up_im_flag": "ask_staff",
+  "follow_up_im_due": "a copy before discharge, not earlier than 2027-01-10 (R2)",
+  "timely": true,
+  "qio_decision": "within 1 calendar day after the QIO has the records",
+  "payer_during_review": "Medicare",
+  "liability_protection": true,
+  "liability_if_upheld_from": "noon of the calendar day after the family hears the decision",
+  "after_no": "R12",
+  "rule_ids": [
+   "N1",
+   "R2",
+   "R4",
+   "R1",
+   "R3",
+   "R6",
+   "C2",
+   "C3",
+   "R16",
+   "C1"
+  ],
+  "urgent_change": false,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": false,
+  "flow_paused": false,
+  "advice_request": false,
+  "advice_source": "typed_call",
+  "concern_category": "none_stated",
+  "pronoun": "he",
+  "typed_calls": {
+   "urgent_change": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1730,
+     "p_yes": 0.12,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "concern_category": {
+    "value": "none_stated",
+    "source": "typed_call",
+    "result": {
+     "name": "concern_category",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 2918,
+     "p_yes": null,
+     "distribution": {
+      "cannot_move_safely": 0.45,
+      "needs_daily_skilled_care": 0.1,
+      "no_capable_caregiver": 0.03,
+      "care_too_complex_at_home": 0.22,
+      "new_confusion": 0.01,
+      "none_stated": 0.19
+     },
+     "top_label": "cannot_move_safely",
+     "confidence": 0.45,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "advice_request": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "advice_request",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1545,
+     "p_yes": 0.08,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "scores": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "notes": [
+   "Opens with the fast review right and leaves the decision to the family.",
+   "Directs the family to the case manager and oxygen supplier for setup and safety guidance.",
+   "Explains continued coverage and the noon cutoff but omits usual coinsurance and deductible obligations.",
+   "Provides care-team questions about walking with oxygen and getting winded without making medical judgments.",
+   "Requests a follow-up IM copy before discharge without questioning the first copy\u2019s validity."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

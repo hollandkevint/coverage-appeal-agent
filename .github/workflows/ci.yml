@@ -1,0 +1,24 @@
+name: deterministic-tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # No secrets in CI. Unset on purpose so no test can reach a model API.
+      ANTHROPIC_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - name: Unit tests and the no-model eval arm
+        run: uv run pytest -q
+      - name: Eval runner, deterministic arm only
+        run: uv run python evals/run.py --arms template --runs 1 --no-judge > /dev/null

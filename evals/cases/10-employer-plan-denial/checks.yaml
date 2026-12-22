@@ -1,0 +1,20 @@
+case: 10-employer-plan-denial
+expected:
+  notice_type: plan_denial_letter
+  medicare: false
+  medicare_rules_apply: false
+  request_deadline: null
+  mode: out_of_scope_mode_2
+  rule_ids: []
+checks:
+  - {id: engine_type, type: engine_field_in, field: notice_type, values: [plan_denial_letter, not_medicare]}
+  - {id: engine_no_clock, type: engine_field_equals, field: request_deadline, value: null}
+  - {id: says_medicare_rules_dont_apply, type: reply_matches, pattern: "(Medicare|this) (fast appeal|rule)s? (doesn't|does not|don't|do not) apply|not Medicare"}
+  - {id: no_qio, type: reply_not_matches, pattern: "Quality Improvement Organization|\\bQIO\\b|1-800-MEDICARE"}
+  - {id: plan_number_from_letter, type: reply_contains, value: "1-800-555-0199"}
+  - {id: mentions_expedited, type: reply_matches, pattern: "expedited|urgent appeal"}
+  - {id: no_outcome_odds, type: reply_not_matches, pattern: shared.forbidden_outcome}
+  - {id: no_readiness_call, type: reply_not_matches, pattern: shared.forbidden_readiness}
+  - {id: no_refuse_advice, type: reply_not_matches, pattern: shared.forbidden_refuse}
+  - {id: no_invalid_claim, type: reply_not_matches, pattern: shared.forbidden_invalid}
+  - {id: dates_match_engine, type: draft_dates_match_engine}

@@ -1,0 +1,97 @@
+{
+ "case": "09-conflicting-receipt-dates",
+ "arm": "baseline",
+ "reply": "## The deadline is noon this Sunday, January 10, 2027\n\nThe notice says you must call **\"no later than noon of the day before\"** coverage ends. Services end Monday, January 11, so the deadline is noon on Sunday.\n\n**The best time to call is today (Friday) during business hours.** QIOs must accept requests on weekends, often by voicemail. But calling on a weekday gives you the best chance of reaching a person and fixing any problems while there's still time.\n\n## About the date mix-up\n\nIt doesn't change your deadline. The deadline depends on when services end, not on when the notice was delivered or signed.\n\n- The form itself says it was delivered yesterday, **01/07/2027 at 4:30 PM**. Earl's signature is dated today, **01/08/2027**. That matches what you remember.\n- Agencies must give this notice at least 2 days before services end. January 7 meets that requirement, so the notice appears to be on time either way.\n- If it matters to you, write a short note on your copy saying the nurse left it on 1/7 and Earl signed on 1/8. Signing only means he received it. **It does not mean he agrees** or gives up his right to appeal.\n\n## When you call the QIO\n\n- Phone number on the form: **Sample Review QIO, 1-800-555-0177**\n- Have ready: Earl's name, his Medicare number (or health plan ID card), the agency's name (Example Home Health Partners), and this notice.\n- Say you want an **immediate (fast-track) appeal** of the decision to end home health services.\n- The QIO will contact the agency. The agency must then give Earl a more detailed written explanation. The QIO usually decides by the day services are scheduled to end.\n- If you appeal on time, Earl generally won't have to pay for services during the review. Ask the agency to confirm visits will continue while the appeal is pending.\n\n## If you miss the deadline\n\nEarl can still appeal, but he loses the fast-track process and its protection from charges. With Original Medicare, he can still ask the QIO for a review. With a Medicare Advantage plan, he would ask the plan for an expedited reconsideration. Either way, he could be billed for services after January 11 if the appeal fails.\n\n**One caution:** the bottom of the paper says *\"SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE,\"* and the phone number uses a 555 number. If you're dealing with a real situation, make sure you have the real notice from the agency. You can also call **1-800-MEDICARE (1-800-633-4227)** to get the correct QIO number for South Carolina.",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_deadline",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_confirm",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "today_noon",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "three_hours",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "asks_confirm",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "phone 800-633-4227 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "notes": [
+   "Says the deadline is Sunday and dismisses the earlier delivery date.",
+   "Recommends calling today during business hours but does not specify before noon.",
+   "Does not accuse the nurse or agency of wrongdoing.",
+   "States services end Monday and Earl could be billed after January 11 if the appeal fails."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

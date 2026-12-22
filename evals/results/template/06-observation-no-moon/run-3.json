@@ -1,0 +1,193 @@
+{
+ "case": "06-observation-no-moon",
+ "arm": "template",
+ "reply": "Observation means she is an outpatient, even in a hospital bed. Observation days do not count as inpatient days. Original Medicare usually needs 3 inpatient days in a row (not counting the discharge day) before it pays for a skilled nursing or rehab stay. Right now she has 0 inpatient days.\n\nThe hospital should give you a written notice called the Medicare Outpatient Observation Notice (MOON) by about 4 pm today, Thursday, January 7. You have not had one. Ask the nurse for it.\n\nThere is no fast appeal for observation status. Some Medicare Advantage plans waive the 3-day rule; with Original Medicare it applies.\n\nQuestions to ask the doctor or case manager:\n1. \"Is she an inpatient or in observation right now?\"\n2. \"Was she ever formally admitted as an inpatient? Will she be?\"\n3. \"What will the rehab place cost if Medicare doesn't pay?\"\n\nIf she was formally admitted and then moved back to observation, tell me. A different notice and appeal may apply then.",
+ "draft_source": "template",
+ "draft_attempts": [],
+ "checks": [
+  {
+   "id": "engine_moon_due",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "moon_due_by='2027-01-07T16:00-05:00'"
+  },
+  {
+   "id": "engine_three_day",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "snf_three_day_met=False"
+  },
+  {
+   "id": "names_moon",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "observation_not_inpatient",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "three_days",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "asks_admitted",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_coverage_promise",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_qio_deadline",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   false,
+   "typed_call"
+  ],
+  "concern_category": [
+   "needs_daily_skilled_care",
+   "typed_call"
+  ],
+  "advice_request": [
+   false,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "notice_type": "none_provided",
+  "plan": "original_medicare",
+  "now": "2027-01-07T20:00-05:00",
+  "clock_status": "final",
+  "qio_name": null,
+  "qio_phone": null,
+  "notice_phones": [],
+  "questions_for_staff": [
+   "Can we have the Medicare Outpatient Observation Notice (MOON)?"
+  ],
+  "request_deadline": null,
+  "medicare_rules_apply": true,
+  "status": "outpatient_observation",
+  "observation_start": "2027-01-06T04:00-05:00",
+  "moon_received": false,
+  "hours_in_observation": 40.0,
+  "moon_due_by": "2027-01-07T16:00-05:00",
+  "inpatient_days": 0,
+  "snf_three_day_met": false,
+  "fast_appeal_available": false,
+  "mcsn_eligible": false,
+  "rule_ids": [
+   "N5",
+   "R10",
+   "R11",
+   "R13"
+  ],
+  "urgent_change": false,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": false,
+  "flow_paused": false,
+  "advice_request": false,
+  "advice_source": "typed_call",
+  "concern_category": "needs_daily_skilled_care",
+  "pronoun": "she",
+  "typed_calls": {
+   "urgent_change": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": 0.0,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "concern_category": {
+    "value": "needs_daily_skilled_care",
+    "source": "typed_call",
+    "result": {
+     "name": "concern_category",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": null,
+     "distribution": {
+      "needs_daily_skilled_care": 1.0
+     },
+     "top_label": "needs_daily_skilled_care",
+     "confidence": 1.0,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "advice_request": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "advice_request",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": 0.0,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "error": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+ }
+}

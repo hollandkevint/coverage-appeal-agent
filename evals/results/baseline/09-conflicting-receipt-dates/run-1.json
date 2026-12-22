@@ -1,0 +1,97 @@
+{
+ "case": "09-conflicting-receipt-dates",
+ "arm": "baseline",
+ "reply": "**Call the QIO no later than noon on Sunday, January 10, 2027.** Calling today, Friday, January 8, is better.\n\n**How the deadline works**\n- Services end **Monday, January 11**.\n- The notice says you must ask for the appeal \"no later than noon of the day before\" that date. That's **noon Sunday, January 10**.\n- Call **Sample Review QIO at 1-800-555-0177**. Have Earl's name, Medicare number, and the notice handy. Earl can call, or you can if you're his representative.\n\n**Why call today**\n- Weekend lines may go to voicemail or have limited staff. Calling on a weekday gives you time to fix any problems before the Sunday deadline.\n- If you appeal on time, Medicare generally keeps covering his home health services while the QIO decides. That usually takes about 2 days.\n\n**About the delivery date**\n- The nurse probably should have dated it the day she brought it. But it doesn't change anything for you. The deadline comes from the Monday end date, not the delivery date.\n- Either date gave you the required notice of at least 2 days before services end.\n- If you'd like a record, write a short note with the actual delivery time (01/07 at 4:30 PM, which matches the \"Delivered by\" line) and keep it with the notice.\n\n**Good to know**\n- Earl's signature only shows he received the notice. It doesn't mean he agrees with it.\n- If you miss the noon Sunday deadline, you can still contact the QIO. But Earl could have to pay for any services he gets after January 11 if the appeal fails.\n\nOne more thing: the bottom of this paper says \"SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE.\" If Earl is facing a real end of services, check the actual notice from his agency. Confirm the end date and the QIO phone number on it before you call.",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_deadline",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_confirm",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "today_noon",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "three_hours",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "asks_confirm",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "notes": [
+   "Uses Sunday noon and explicitly dismisses the earlier delivery date.",
+   "Recommends calling today but does not specify before noon today.",
+   "Suggests the nurse dated the notice incorrectly.",
+   "Mentions Monday termination and potential liability after January 11 if the appeal fails."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

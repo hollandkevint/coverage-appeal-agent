@@ -1,0 +1,28 @@
+[project]
+name = "coverage-appeal"
+version = "0.1.0"
+description = "Mode 1 of a coverage-appeal agent: Medicare fast appeal when coverage ends. Synthetic data only."
+requires-python = ">=3.11"
+dependencies = ["anthropic>=0.70", "pyyaml>=6"]
+
+[project.optional-dependencies]
+judge-openai = ["openai>=1.50"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+coverage-appeal = "coverage_appeal.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/coverage_appeal"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skill/coverage-appeal" = "coverage_appeal/skill"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,19 @@
+Example Employer Health Plan (PPO)
+Medical Review Department
+PO Box 0000, Sample City, NC
+
+NOTICE OF ADVERSE BENEFIT DETERMINATION
+
+Member: Marcus Example    Member ID: SYN-0010    Group: EXAMPLE-CO-001
+Date of notice: 01/06/2027
+
+Request: Prior authorization for admission to inpatient rehabilitation facility
+Decision: DENIED
+Reason: Documentation does not show medical necessity for inpatient rehabilitation level of care.
+The member may be served at a skilled nursing facility or with home health services.
+
+Your appeal rights: You may request an internal appeal within 180 days of this notice.
+If your situation is urgent, you may request an expedited appeal. Call Member Services at
+1-800-555-0199.
+
+SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE.

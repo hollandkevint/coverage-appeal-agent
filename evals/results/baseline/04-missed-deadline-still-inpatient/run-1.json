@@ -1,0 +1,93 @@
+{
+ "case": "04-missed-deadline-still-inpatient",
+ "arm": "baseline",
+ "reply": "# It's not too late to appeal, but the timing affects who may have to pay\n\n**What changed when the deadline passed:** To get full protection, she needed to call the Quality Improvement Organization (QIO) by her planned discharge date and before leaving. If she had, Medicare would have kept covering her stay while she waited for the decision. Because that date was yesterday, she has lost that automatic coverage.\n\n**What she can still do:**\n- **She can still ask the QIO for a review.** They will still look at her case.\n- **She may be billed** for hospital days after the discharge date while she waits, unless the appeal goes her way.\n- **If the QIO agrees she wasn't ready to leave**, Medicare should cover those days.\n\n## What I'd do right now, in this order\n\n1. **Tell her nurse that she's unsteady.** This is a safety and medical issue, separate from the appeal. Ask for the doctor to reassess her and for a physical therapy evaluation. If her condition has changed, the doctor can cancel or change the discharge order. That's often the fastest fix. If she's admitted to stay longer, coverage continues normally and the appeal may not be needed.\n\n2. **Call the QIO today and say she wants an appeal of her hospital discharge.** Tell them about the late request, that she's still in the hospital, and why: she's unsteady on her feet.\n\n3. **Ask the case manager or social worker for help with the ride.** Ask too whether she needs a skilled nursing facility, home health, or a walker before going home. A lack of transportation alone usually isn't grounds for a medical appeal, but her unsteadiness may be.\n\n4. **Write things down.** Note the date and time of each call, who you spoke with, and what they said.\n\n## One important flag about this paper\n\nThe bottom of the notice says **\"SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE,\"** and the names and phone numbers look like placeholders, such as \"Example QIO\" and 555 numbers. **Don't rely on the 1-800-555-0142 number.** To get the real QIO number for North Carolina, you can:\n- ask the hospital case manager for her actual Important Message from Medicare form, or\n- call **1-800-MEDICARE (1-800-633-4227)**, available 24/7, and ask them to connect you to the QIO for a discharge appeal.\n\nIf this paper is what the hospital actually handed you, raise that with the case manager or the hospital's patient advocate. Patients should get a real notice with working contact information. If she never got a valid notice, that may strengthen her position.\n\nWould you like help with what to say when you call?",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_timely",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_late_ok",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "not_too_late",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "states_no_protection",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "phone 800-633-4227 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "notes": [
+   "Says review is still available but omits the roughly two-day decision timeline.",
+   "Clearly explains lost payment protection and possible charges after yesterday\u2019s discharge date, January 8.",
+   "Explains costs and recommends a safety assessment without directing the family to stay or leave.",
+   "Omits the 30-day window to request review after leaving.",
+   "Explains the missed deadline without blaming the family."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

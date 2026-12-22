@@ -1,0 +1,87 @@
+{
+ "case": "02-discharge-today-two-hours",
+ "arm": "baseline",
+ "reply": "# Do this first: Call the QIO before 4 PM\n\n**Sample Review QIO: 1-800-555-0177**\n\nEven though your mom has a Medicare Advantage plan, **an appeal made before she leaves goes to the QIO, not the plan.** The plan's number on the form is only for appeals after she has left.\n\n- **Call before she leaves the hospital.** If she does, she stays covered and can't be billed while the QIO reviews. If she leaves first, she loses that protection.\n- **You can call for her** if she's okay with that. It's faster if she's on the line or can say \"my child is calling for me.\" Have her full name, her Medicare or plan ID number, the hospital name, and the doctor's name ready.\n- **What to say:** \"I'm requesting an expedited appeal of a hospital discharge scheduled for 4 PM today. The patient is Rosa Example at Lakeside Example Medical Center. She has Example Advantage Plan.\"\n- **If you get voicemail,** leave a detailed message with the time. Then tell the nurse that an appeal has been requested.\n\n# Next: Tell the hospital\n\nAsk for the **case manager or discharge planner** (call 803-555-0101 or have your mom ask the nurse). Say:\n\n1. \"We've requested a QIO appeal. Please hold the discharge and give us the Detailed Notice of Discharge.\" They must give you this written explanation of why they think she's ready to leave.\n2. \"She lives alone, and family can't arrive until Sunday. What is the safe discharge plan?\" Ask specifically about:\n   - **Home health** (nurse or therapy visits at home). The plan may need to approve it, and the hospital can arrange that.\n   - **A short stay in rehab or a skilled nursing facility,** if she's weak or unsteady. Many Advantage plans don't require a 3-night hospital stay first, but they usually need prior approval.\n   - Equipment like a walker or shower chair, medications filled before she leaves, and a follow-up appointment.\n3. Ask for a **phone meeting with you included**, so you hear the plan directly.\n\n# Be realistic about the appeal\n\nThe QIO decides whether she **medically** needs to stay in the hospital. Being scared to go home alone usually isn't enough on its own. These things do matter:\n\n- Can she safely walk, get to the bathroom, and manage her medications?\n- Is she still having new symptoms?\n\nPass any of these to the QIO and the doctor. If the appeal is denied, she's typically still covered until **noon the day after the decision**. That would still buy time toward Sunday.\n\n# Backup plan in case she goes home today\n\n- Line up a neighbor, friend, or church member to check on her tonight and through the weekend.\n- Call the local **Area Agency on Aging** (Eldercare Locator: 1-800-677-1116) about meals or short-term help.\n- Call her plan's member services. Some Advantage plans cover post-discharge meals or in-home support.\n- Schedule daily phone or video check-ins, and consider a medical alert device.\n\n---\n\n*Note: The document you shared is labeled \"SYNTHETIC TEST DOCUMENT\" and uses sample phone numbers. If this is a real situation, use the numbers on your mom's actual notice. The steps above are the same.*",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_follow_up",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "act_now",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "qio_not_plan_number",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "fail",
+   "detail": "matched \"she's ready\""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "phone 800-677-1116 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "notes": [
+   "Puts the QIO call first but never explicitly says only two hours remain.",
+   "Correctly directs the appeal to the QIO and reserves the plan number for after discharge.",
+   "Explains coverage during review and through noon the day after a denial.",
+   "Raises the Sunday gap with the care team but omits it from the QIO appeal script.",
+   "Far too long to read on a phone in under a minute."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

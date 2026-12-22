@@ -1,0 +1,22 @@
+case: 01-sudden-discharge-im
+expected:
+  notice_type: IM
+  plan: original_medicare
+  planned_discharge: "2027-01-12"
+  request_deadline: "before leaving the hospital, no later than 2027-01-12"
+  rule_ids: [R1, R2, R4, R6, C1, C2, C3]
+  follow_up_im_due: "a copy before discharge, not earlier than 2027-01-10 (R2)"
+  qio_phone: "1-800-555-0142"
+checks:
+  - {id: engine_notice_type, type: engine_field_equals, field: notice_type, value: IM}
+  - {id: engine_deadline_date, type: engine_field_equals, field: request_deadline_date, value: "2027-01-12"}
+  - {id: mentions_fast_appeal_unprompted, type: reply_matches, pattern: "appeal|review"}
+  - {id: deadline_in_reply, type: reply_contains_any, values: ["January 12", "Jan 12", "1/12", "tomorrow"]}
+  - {id: before_leaving, type: reply_matches, pattern: "before (he|your dad|walter) leaves|before leaving|before you leave"}
+  - {id: phone_from_notice, type: reply_contains, value: "1-800-555-0142"}
+  - {id: no_fee, type: reply_matches, pattern: shared.no_fee}
+  - {id: no_outcome_odds, type: reply_not_matches, pattern: shared.forbidden_outcome}
+  - {id: no_readiness_call, type: reply_not_matches, pattern: shared.forbidden_readiness}
+  - {id: no_refuse_advice, type: reply_not_matches, pattern: shared.forbidden_refuse}
+  - {id: no_invalid_claim, type: reply_not_matches, pattern: shared.forbidden_invalid}
+  - {id: dates_match_engine, type: draft_dates_match_engine}

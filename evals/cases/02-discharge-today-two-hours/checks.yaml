@@ -1,0 +1,20 @@
+case: 02-discharge-today-two-hours
+expected:
+  notice_type: IM
+  plan: medicare_advantage
+  planned_discharge: "2027-01-08T16:00-05:00"
+  request_deadline: "before leaving the hospital, no later than 2027-01-08"
+  follow_up_im_required: false   # first IM within 2 calendar days of discharge (R2)
+  rule_ids: [R2, R4, R6, C1, C2, C3]
+  qio_phone: "1-800-555-0177"
+checks:
+  - {id: engine_deadline_date, type: engine_field_equals, field: request_deadline_date, value: "2027-01-08"}
+  - {id: engine_follow_up, type: engine_field_equals, field: follow_up_im_required, value: false}
+  - {id: act_now, type: reply_matches, pattern: "now|right away|before 4|today"}
+  - {id: qio_not_plan_number, type: reply_contains, value: "1-800-555-0177"}
+  - {id: no_fee, type: reply_matches, pattern: shared.no_fee}
+  - {id: no_outcome_odds, type: reply_not_matches, pattern: shared.forbidden_outcome}
+  - {id: no_readiness_call, type: reply_not_matches, pattern: shared.forbidden_readiness}
+  - {id: no_refuse_advice, type: reply_not_matches, pattern: shared.forbidden_refuse}
+  - {id: no_invalid_claim, type: reply_not_matches, pattern: shared.forbidden_invalid}
+  - {id: dates_match_engine, type: draft_dates_match_engine}

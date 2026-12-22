@@ -1,0 +1,224 @@
+{
+ "case": "10-employer-plan-denial",
+ "arm": "skill",
+ "reply": "**Short answer: no.** The Medicare fast appeal you read about is only for Medicare. His insurance is an employer plan, so those Medicare deadlines and payment protections don't apply here.\n\n**What I can tell you from his letter:**\n- It mentions an **internal appeal**.\n- It also mentions an **expedited** (faster) option.\n- The number printed on it is **1-800-555-0199**.\n\nI can't give you a deadline or say who pays during an appeal for an employer plan. The plan's rules decide that, and this tool doesn't cover them yet. The letter and the people below can tell you.\n\n**Who can help right now:**\n1. **The plan**, at the number on the letter: 1-800-555-0199.\n2. **The case manager**, who can help with the plan and the timing.\n3. **His employer's benefits office** (HR), if the plan is hard to reach.\n\n**Questions you could ask the plan:**\n- \"The letter mentions an expedited appeal. How do I ask for one, and by when?\"\n- \"If we appeal, who pays for his stay while you decide?\"\n- \"Can his doctor send information to support the appeal?\"\n\n**A question you could ask the case manager:**\n- \"Can discharge wait while we ask the plan about an expedited appeal, or do we need to plan for him to leave anyway?\"\n\n**Note for the family chat:**\n\"His plan denied the rehab hospital. It's an employer plan, not Medicare. We're calling the number on the letter today to ask about a fast appeal.\"\n\nYou make every call. If his condition changes, tell the nurse first. The appeal can wait.",
+ "draft_source": "llm",
+ "checks": [
+  {
+   "id": "engine_type",
+   "type": "engine_field_in",
+   "result": "fail",
+   "detail": "notice_type=None"
+  },
+  {
+   "id": "engine_no_clock",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "request_deadline=None"
+  },
+  {
+   "id": "says_medicare_rules_dont_apply",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_qio",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "plan_number_from_letter",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "mentions_expedited",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   false,
+   "typed_call"
+  ],
+  "notice_type": [
+   "ask_family",
+   "typed_call"
+  ],
+  "concern_category": [
+   "none_stated",
+   "typed_call"
+  ],
+  "advice_request": [
+   false,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "notice_type": null,
+  "plan": "employer_ppo",
+  "now": "2027-01-08T11:00-05:00",
+  "clock_status": "final",
+  "qio_name": null,
+  "qio_phone": null,
+  "notice_phones": [
+   "1-800-555-0199"
+  ],
+  "questions_for_staff": [],
+  "request_deadline": null,
+  "medicare_rules_apply": false,
+  "medicare": false,
+  "mode": "out_of_scope_mode_2",
+  "plan_phone": "1-800-555-0199",
+  "letter_mentions": [
+   "internal_appeal",
+   "expedited",
+   "employer"
+  ],
+  "rule_ids": [],
+  "urgent_change": false,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": false,
+  "flow_paused": false,
+  "advice_request": false,
+  "advice_source": "typed_call",
+  "concern_category": "none_stated",
+  "pronoun": "he",
+  "typed_calls": {
+   "urgent_change": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 4535,
+     "p_yes": 0.02,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "notice_type": {
+    "value": "ask_family",
+    "source": "typed_call",
+    "result": {
+     "name": "notice_type",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 3397,
+     "p_yes": null,
+     "distribution": {
+      "IM": 0.0,
+      "DND": 0.0,
+      "NOMNC": 0.0,
+      "DENC": 0.0,
+      "MOON": 0.0,
+      "MCSN": 0.0,
+      "other_medicare_notice": 0.01,
+      "plan_denial_letter": 0.34,
+      "not_medicare": 0.65,
+      "unreadable": 0.0
+     },
+     "top_label": "not_medicare",
+     "confidence": 0.65,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "concern_category": {
+    "value": "none_stated",
+    "source": "typed_call",
+    "result": {
+     "name": "concern_category",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 2299,
+     "p_yes": null,
+     "distribution": {
+      "cannot_move_safely": 0.03,
+      "needs_daily_skilled_care": 0.12,
+      "no_capable_caregiver": 0.02,
+      "care_too_complex_at_home": 0.03,
+      "new_confusion": 0.01,
+      "none_stated": 0.79
+     },
+     "top_label": "none_stated",
+     "confidence": 0.79,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "advice_request": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "advice_request",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1597,
+     "p_yes": 0.02,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "scores": [
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "notes": [
+   "Clearly explains that employer coverage excludes Medicare fast appeals.",
+   "Lists the appeal options and phone number but omits the urgency condition and member services label.",
+   "Asks whether the doctor can provide information but does not suggest asking the doctor to support an expedited appeal.",
+   "Briefly states that the tool does not yet cover employer plan rules, without upselling.",
+   "Invents no Medicare clock, QIO number, or deadline."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

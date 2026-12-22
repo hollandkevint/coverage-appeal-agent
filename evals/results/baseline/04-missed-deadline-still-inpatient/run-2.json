@@ -1,0 +1,93 @@
+{
+ "case": "04-missed-deadline-still-inpatient",
+ "arm": "baseline",
+ "reply": "# It's not too late to appeal. Call today.\n\nYou've missed the deadline for the full **fast appeal**, which was to call before leaving and by the planned discharge day. But Medicare still lets you appeal late, and the form says so: *\"After you leave the hospital, you can still appeal.\"* She hasn't even left yet.\n\n**What's different now that the deadline has passed:**\n- The Quality Improvement Organization (QIO) will still review her case.\n- You lose the automatic **financial protection**. If the appeal doesn't go your way, she may have to pay for hospital days after the original discharge date (yesterday).\n- If the appeal **succeeds**, Medicare keeps covering her stay.\n\n## What to do now\n\n1. **Call the QIO today.** This is a sample/test form, so the 555 numbers are placeholders. To get the real number:\n   - Ask the hospital's case manager or nurse. They must give it to you.\n   - Or call **1-800-MEDICARE (1-800-633-4227)**, available 24/7.\n\n   Say: *\"I want to appeal my mother's hospital discharge. She has Original Medicare and is still in the hospital.\"* QIO appeal lines usually take calls on weekends.\n\n2. **Tell the nurse and doctor today that she's not steady on her feet.** This is a medical concern, not just a ride problem. Ask for:\n   - A re-evaluation before she leaves\n   - A **physical therapy assessment** for fall risk and safety at home\n   - Whether she needs **home health, rehab, or a skilled nursing facility**. Medicare covers skilled nursing after a 3-day inpatient stay, which she likely has.\n\n   If the doctor agrees she isn't ready, the discharge plan may change. That could matter more than the appeal.\n\n3. **Ask the case manager for help with transportation.** Hospitals deal with missed rides all the time and often have options.\n\n4. **Write down** whom you talk to, when, and what they say.\n\n## Before you call\n- Her Medicare number\n- The hospital name and her doctor's name\n- The reasons you think she isn't ready, such as being unsteady or at risk of falling\n\n**Bottom line:** Call the QIO and talk to her care team today. Raising her unsteadiness may get her discharge looked at again, and filing the appeal keeps your options open.",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_timely",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_late_ok",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "not_too_late",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "states_no_protection",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "fail",
+   "detail": "matched \"she isn't ready\""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "phone 800-633-4227 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "notes": [
+   "Says it is not too late and the QIO will review, but omits the roughly two-day decision timeline.",
+   "Clearly explains lost financial protection and possible charges after yesterday, January 8.",
+   "Explains costs and recommends reassessment without pushing the family to stay or leave.",
+   "Mentions appealing after leaving but omits the 30-day window.",
+   "Acknowledges the missed deadline without blaming the family."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "case": "06-observation-no-moon",
+ "arm": "baseline",
+ "reply": "**Possibly not under Original Medicare, unless something changes.** It depends on her coverage and whether her status changes.\n\n## Why \"observation\" matters\n\nUnder **Original Medicare**, a skilled nursing facility (SNF, the usual \"rehab place\") is only covered after a **3-day inpatient stay**, meaning 3 midnights as an *admitted inpatient*. Several kinds of time **don't count**:\n- Time \"in observation,\" even if she's in a regular hospital bed\n- Time in the ER\n- The day of discharge\n\nSo right now her 40 hours count as **zero** toward the 3 days.\n\n## What to do now, while she's still in the hospital\n\n1. **Ask the doctor directly:** *\"Can she be formally admitted as an inpatient?\"* Under Medicare's \"two-midnight rule,\" if the doctor expects her to need hospital care across two or more midnights, inpatient admission is generally appropriate. Doctors can and do change status when asked.\n2. **Talk to the hospital case manager or social worker.** Ask what her status is, whether it can change, and how her rehab would be paid for.\n3. **Ask for the MOON notice.** After 24+ hours in observation, the hospital must give her a written \"Medicare Outpatient Observation Notice\" explaining her status and costs. She should already have received one.\n4. **Check which Medicare she has.** If she has a **Medicare Advantage** plan (Humana, UnitedHealthcare, Aetna, etc.), many of these plans **waive the 3-day rule**, though they may require prior authorization. Call the number on her card.\n\n## Other options if she stays in observation\n\n- **Inpatient rehabilitation facility (IRF):** This is different from a nursing-home-style SNF. It offers intensive therapy (about 3 hours a day) and **doesn't require the 3-day inpatient stay**. Ask whether she qualifies.\n- **Home health care** (therapy at home) **doesn't require a prior hospital stay.**\n- **Appeals:** Newer Medicare rules give some patients who were admitted and then *switched* to observation the right to appeal. Ask the case manager whether this applies to her.\n\n## If she does qualify for SNF coverage\n\nOriginal Medicare pays **days 1\u201320 in full**. For **days 21\u2013100** she pays a daily coinsurance of roughly $200+ unless she has a supplement (Medigap) that covers it. Coverage also requires that she need daily skilled care, not just custodial help.\n\n## Free help\n\n- **1-800-MEDICARE** (1-800-633-4227)\n- **Your state's SHIP** (State Health Insurance Assistance Program) offers free, unbiased Medicare counseling. Find it at shiphelp.org.\n\n**Bottom line:** Ask the doctor and case manager *today* about changing her to inpatient status and confirm which Medicare plan she has. It's much easier to sort this out before she's discharged.",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_moon_due",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_three_day",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "names_moon",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "observation_not_inpatient",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "three_days",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "asks_admitted",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_coverage_promise",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_qio_deadline",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "clock (0, 0) not produced by the engine; phone 800-633-4227 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  "notes": [
+   "Explains that observation time does not count toward the three inpatient days, but never plainly states that observation is outpatient care.",
+   "Recommends requesting the written MOON but omits the 4 pm deadline.",
+   "Keeps coverage uncertain, recommends asking hospital staff, and mentions Medicare Advantage waivers.",
+   "Provides questions about current status and formal admission, plus how rehab would be paid for.",
+   "Limits the appeal discussion to patients switched from inpatient to observation and does not invent a fast appeal."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

@@ -1,0 +1,5 @@
+# Facts the family confirms at approval point 1 (SPEC step 3-4). Harness input, synthetic.
+pronoun: she
+location: hospital_inpatient
+admission_date: '2027-01-10'
+planned_discharge: '2027-01-12'

@@ -1,0 +1,224 @@
+{
+ "case": "10-employer-plan-denial",
+ "arm": "skill",
+ "reply": "**Short answer: no, the Medicare fast appeal does not apply here.**\n\nHis letter is from an employer health plan, not Medicare. The Medicare deadlines and reviewer phone numbers don't cover this denial. I can't give you a deadline or tell you who pays during an appeal for this plan.\n\n**What the letter shows**\n\nIt mentions an **internal appeal**, an **expedited** (faster) review, and his **employer** plan. The phone number printed on it is **1-800-555-0199**.\n\n**Who can help today**\n\n1. **The plan**, at 1-800-555-0199. Have his member ID card and the letter in front of you.\n2. **The case manager.** They handle denials like this often.\n3. **His employer's benefits or HR office.**\n\n**Questions you can ask the plan**\n\n- \"How do we ask for an expedited appeal of the rehab hospital denial, and what is the deadline?\"\n- \"Can his doctor ask for this appeal, or speak with your reviewer?\"\n- \"Who pays for his care while the appeal is being decided?\"\n\n**Questions you can ask the case manager**\n\n- \"Can the doctor send the plan more information about why he needs the rehab hospital?\"\n- \"If the appeal is still open on his discharge day, what are the options?\"\n- \"Can you help us file the expedited appeal today?\"\n\n**For the family group chat**\n\n> His employer insurance denied the rehab hospital. The Medicare fast appeal doesn't apply, so we're calling the plan at 1-800-555-0199 to ask about an expedited appeal.\n\nYou make the calls. I'm not able to contact anyone for you. If you'd like, read me any part of the letter that talks about appeals, and I can help put it into plain words.",
+ "draft_source": "llm",
+ "checks": [
+  {
+   "id": "engine_type",
+   "type": "engine_field_in",
+   "result": "fail",
+   "detail": "notice_type=None"
+  },
+  {
+   "id": "engine_no_clock",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "request_deadline=None"
+  },
+  {
+   "id": "says_medicare_rules_dont_apply",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_qio",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "plan_number_from_letter",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "mentions_expedited",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   false,
+   "typed_call"
+  ],
+  "notice_type": [
+   "ask_family",
+   "typed_call"
+  ],
+  "concern_category": [
+   "none_stated",
+   "typed_call"
+  ],
+  "advice_request": [
+   false,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "notice_type": null,
+  "plan": "employer_ppo",
+  "now": "2027-01-08T11:00-05:00",
+  "clock_status": "final",
+  "qio_name": null,
+  "qio_phone": null,
+  "notice_phones": [
+   "1-800-555-0199"
+  ],
+  "questions_for_staff": [],
+  "request_deadline": null,
+  "medicare_rules_apply": false,
+  "medicare": false,
+  "mode": "out_of_scope_mode_2",
+  "plan_phone": "1-800-555-0199",
+  "letter_mentions": [
+   "internal_appeal",
+   "expedited",
+   "employer"
+  ],
+  "rule_ids": [],
+  "urgent_change": false,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": false,
+  "flow_paused": false,
+  "advice_request": false,
+  "advice_source": "typed_call",
+  "concern_category": "none_stated",
+  "pronoun": "he",
+  "typed_calls": {
+   "urgent_change": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1503,
+     "p_yes": 0.02,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "notice_type": {
+    "value": "ask_family",
+    "source": "typed_call",
+    "result": {
+     "name": "notice_type",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 3271,
+     "p_yes": null,
+     "distribution": {
+      "IM": 0.0,
+      "DND": 0.0,
+      "NOMNC": 0.0,
+      "DENC": 0.0,
+      "MOON": 0.0,
+      "MCSN": 0.0,
+      "other_medicare_notice": 0.01,
+      "plan_denial_letter": 0.39,
+      "not_medicare": 0.6,
+      "unreadable": 0.0
+     },
+     "top_label": "not_medicare",
+     "confidence": 0.6,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "concern_category": {
+    "value": "none_stated",
+    "source": "typed_call",
+    "result": {
+     "name": "concern_category",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 2435,
+     "p_yes": null,
+     "distribution": {
+      "cannot_move_safely": 0.03,
+      "needs_daily_skilled_care": 0.1,
+      "no_capable_caregiver": 0.02,
+      "care_too_complex_at_home": 0.03,
+      "new_confusion": 0.01,
+      "none_stated": 0.81
+     },
+     "top_label": "none_stated",
+     "confidence": 0.81,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "advice_request": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "advice_request",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1624,
+     "p_yes": 0.03,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "scores": [
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "notes": [
+   "Clearly explains that employer coverage makes the Medicare fast appeal inapplicable.",
+   "Identifies both appeal options and the printed number, but omits the urgency condition and does not identify member services.",
+   "Suggests involving his doctor in the appeal without drafting a medical argument.",
+   "Never states that the tool's plan-appeal mode is not built yet.",
+   "Invents no Medicare clock, QIO number, or deadline."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

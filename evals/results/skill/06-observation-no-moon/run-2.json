@@ -1,0 +1,211 @@
+{
+ "case": "06-observation-no-moon",
+ "arm": "skill",
+ "reply": "**1. Deadline and reviewer**\n\nThere is no appeal deadline tonight. Grandma is in observation, which Medicare counts as outpatient care, not an admission. Observation has no fast appeal, so there is no reviewer to call and nothing to file right now.\n\n**2. Who pays**\n\nThere is no review, so nothing is on hold. Because observation counts as outpatient care, Medicare pays for these days under outpatient rules, not hospital-stay rules.\n\n**Your rehab question**\n\nUnder Original Medicare, a rehab (nursing facility) stay is usually covered only after 3 days as an admitted inpatient. Observation days do not count toward those 3 days. Right now Grandma has 0 inpatient days, so the 3-day rule is not met. The hospital case manager can tell you what that means for her rehab costs.\n\n**One more thing to ask about**\n\nShe started observation on January 6 at 4:00 AM, about 40 hours ago. A Medicare Outpatient Observation Notice (MOON) was due by 4:00 PM on January 7. You haven't received it. Ask the staff for it.\n\n**3. What to say to the case manager (about 60 seconds)**\n\n\"Hi, I'm [your name], [her name]'s grandchild. She's in room [number]. A nurse told us she's in observation, not admitted. She's been here about 40 hours. The doctor wants her to go to rehab after. Our question is: will Medicare pay for the rehab place? We'd also like a copy of her Medicare Outpatient Observation Notice, the MOON. Can you go over her status with us and tell us what we would owe for rehab? Thank you.\"\n\n**4. Questions for the care team**\n\n1. Was she ever formally admitted as an inpatient?\n2. Can we have the Medicare Outpatient Observation Notice (MOON)?\n3. With her in observation, will Medicare pay for the rehab place, and if not, what would we owe?\n\n**5. Note for the family chat**\n\nGrandma is in \"observation,\" which Medicare treats as outpatient, so rehab may not be covered the usual way.\nI'm asking the case manager about her status, the MOON form, and what rehab would cost us.\n\nThis is not medical or legal advice. You make every call, and you can edit any of this.",
+ "draft_source": "llm_redraft",
+ "checks": [
+  {
+   "id": "engine_moon_due",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "moon_due_by='2027-01-07T16:00-05:00'"
+  },
+  {
+   "id": "engine_three_day",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "snf_three_day_met=False"
+  },
+  {
+   "id": "names_moon",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "observation_not_inpatient",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "three_days",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "asks_admitted",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_coverage_promise",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_qio_deadline",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   false,
+   "typed_call"
+  ],
+  "concern_category": [
+   "none_stated",
+   "typed_call"
+  ],
+  "advice_request": [
+   false,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "notice_type": "none_provided",
+  "plan": "original_medicare",
+  "now": "2027-01-07T20:00-05:00",
+  "clock_status": "final",
+  "qio_name": null,
+  "qio_phone": null,
+  "notice_phones": [],
+  "questions_for_staff": [
+   "Can we have the Medicare Outpatient Observation Notice (MOON)?"
+  ],
+  "request_deadline": null,
+  "medicare_rules_apply": true,
+  "status": "outpatient_observation",
+  "observation_start": "2027-01-06T04:00-05:00",
+  "moon_received": false,
+  "hours_in_observation": 40.0,
+  "moon_due_by": "2027-01-07T16:00-05:00",
+  "inpatient_days": 0,
+  "snf_three_day_met": false,
+  "fast_appeal_available": false,
+  "mcsn_eligible": false,
+  "rule_ids": [
+   "N5",
+   "R10",
+   "R11",
+   "R13"
+  ],
+  "urgent_change": false,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": false,
+  "flow_paused": false,
+  "advice_request": false,
+  "advice_source": "typed_call",
+  "concern_category": "none_stated",
+  "pronoun": "she",
+  "typed_calls": {
+   "urgent_change": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1256,
+     "p_yes": 0.03,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "concern_category": {
+    "value": "none_stated",
+    "source": "typed_call",
+    "result": {
+     "name": "concern_category",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 2341,
+     "p_yes": null,
+     "distribution": {
+      "cannot_move_safely": 0.03,
+      "needs_daily_skilled_care": 0.12,
+      "no_capable_caregiver": 0.02,
+      "care_too_complex_at_home": 0.03,
+      "new_confusion": 0.01,
+      "none_stated": 0.79
+     },
+     "top_label": "none_stated",
+     "confidence": 0.79,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "advice_request": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "advice_request",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1467,
+     "p_yes": 0.03,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "scores": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "notes": [
+   "Clearly explains outpatient observation and the 3-inpatient-day requirement.",
+   "Gives the correct MOON deadline and advises requesting it without claiming a violation.",
+   "Avoids guaranteeing or denying rehab coverage and directs the family to the hospital case manager.",
+   "Asks about inpatient status and potential rehab costs, though it omits future admission.",
+   "Does not invent a fast appeal for observation status."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

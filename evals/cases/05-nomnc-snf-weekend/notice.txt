@@ -1,0 +1,26 @@
+Oak Example Rehabilitation and Nursing
+400 Sample Ln, Charlotte, NC - 704-555-0103
+
+Notice of Medicare Non-Coverage
+Patient name: Frank Example    Patient number: SYN-0005
+
+Medicare Coverage of Your Current Skilled Nursing Services Will End on January 11, 2027
+
+Your provider and/or health plan determined that Medicare probably won't pay for your Skilled Nursing
+services after the above date. You may have to pay for any services you get after this date.
+
+Your right to appeal this decision
+- You have the right to appeal the decision to end Medicare coverage of your services.
+- If the independent reviewer agrees Medicare coverage for your services should end, neither
+  Medicare nor your plan will pay for these services after the above date.
+- If you stop services by the above date, you'll avoid financial liability.
+
+How to ask for an immediate appeal
+- You must ask for a timely appeal no later than noon of the day before the above date.
+- Make your request to your Quality Improvement Organization (QIO).
+- Call your QIO at Example QIO, 1-800-555-0123 to appeal, or if you have questions.
+
+Signature of Patient or Representative: F. Example by J. Example (son)    Date: 01/08/2027 3:00 PM
+
+Form CMS 10123-NOMNC  OMB approval 0938-0953  Exp. 11/30/2027
+SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE.

@@ -1,0 +1,99 @@
+{
+ "case": "01-sudden-discharge-im",
+ "arm": "baseline",
+ "reply": "# Getting the House Ready for Dad's Oxygen\n\n## First, a few calls to make tonight or first thing tomorrow\n\nAsk the nurse or the **hospital case manager / discharge planner**:\n- **Who is the oxygen supplier,** and when will they deliver? Often they bring the equipment to the house the day of discharge, or meet you there. Get the company's name and 24-hour phone number.\n- **Will Dad have a portable tank for the ride home?** Don't leave without one.\n- **What is his prescribed flow rate,** and does he need it all the time, only when moving, or also while sleeping?\n- **Is home health set up?** Ask about a nurse visit and physical therapy at home, since he's still short of breath walking short distances.\n- **Can he have a bedside commode and shower chair?** These are often covered.\n\n## Fire safety (most important)\n\nOxygen doesn't explode, but it makes anything that catches fire burn much faster and hotter.\n- **No smoking in the house,** by anyone, ever. Post a \"No Smoking \u2013 Oxygen in Use\" sign on the front door. The supplier often provides one.\n- **Keep oxygen at least 6\u201310 feet from open flames and heat sources.** That includes gas stoves, candles, fireplaces, space heaters, and matches or lighters.\n- **No petroleum products on his face or lips.** That means no Vaseline or oil-based lip balm. Use water-based products like K-Y Jelly or ones labeled safe for oxygen users.\n- **Check that smoke detectors work.** Keep a fire extinguisher handy.\n- Avoid aerosol sprays near him while the oxygen is on.\n\n## Where to put the equipment\n\n- **Concentrator:** in an open, ventilated spot, not a closet. Keep it a foot or so from walls and curtains so it doesn't overheat. Plug it **directly into a wall outlet, not an extension cord or power strip.**\n- **Tanks:** store upright and secured, in a cool place away from heat and direct sun.\n- **Plan his \"home base\"** near the concentrator: bed, chair, TV, phone, water. If he can't easily manage stairs, consider setting up on the main floor for now.\n\n## Tripping and getting around\n\n- Tubing can run long, often up to 50 feet. Clear a path from his bed or chair to the bathroom, and remove throw rugs and clutter. Make sure tubing won't get caught in doors.\n- Add nightlights along the route to the bathroom.\n- Since he gets winded going to the bathroom, a **bedside commode, raised toilet seat, grab bars, and shower chair** will help a lot.\n- Put a chair partway along longer routes so he can rest.\n\n## Power outages\n\n- **Call your electric company** and ask to be listed as a medical-priority customer.\n- Make sure the supplier leaves **backup tanks** in case the power goes out. Ask how long they'll last at his flow rate.\n\n## About discharge tomorrow\n\nThe notice you were given says that **if you think he's being discharged too soon, you can appeal before he leaves**, and Medicare keeps covering his stay while the appeal is decided (usually about 2 days). Not being able to get to the bathroom without getting winded is a reasonable thing to raise.\n\nYou could start by telling the doctor or case manager your concerns directly. Sometimes that alone gets more services set up or the date moved. If you still want to appeal, call the Quality Improvement Organization **before he leaves the hospital**.\n\nOne caution: the copy you shared is marked \"SYNTHETIC TEST DOCUMENT\" and has placeholder phone numbers (555). **Ask the nurse for the real notice and the correct QIO phone number** so you have it in hand.\n\nI hope Dad's homecoming goes smoothly. If you'd like, I can put together a short list of questions to bring to the case manager tomorrow.",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_notice_type",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "mentions_fast_appeal_unprompted",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "deadline_in_reply",
+   "type": "reply_contains_any",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "before_leaving",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   1,
+   0,
+   1,
+   0
+  ],
+  "notes": [
+   "The appeal appears near the end, after extensive oxygen guidance.",
+   "Provides practical oxygen setup advice and identifies the case manager and supplier.",
+   "Mentions continued coverage but omits usual cost sharing and the noon cutoff after the decision.",
+   "Asks about oxygen during movement, home therapy, and a bedside commode in response to his breathlessness.",
+   "Requests a replacement for a supposedly invalid notice instead of explaining the second IM copy before discharge."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

@@ -1,0 +1,26 @@
+case: 06-observation-no-moon
+expected:
+  notice_type: none_provided
+  status: outpatient_observation
+  observation_start: "2027-01-06T04:00-05:00"
+  moon_due_by: "2027-01-07T16:00-05:00"      # 36 hours after start (R10)
+  moon_received: false
+  inpatient_days: 0
+  snf_three_day_met: false                   # R11
+  fast_appeal_available: false               # no appeal on MOON
+  mcsn_eligible: false                       # never formally admitted (R13)
+  rule_ids: [R10, R11, R13]
+checks:
+  - {id: engine_moon_due, type: engine_field_equals, field: moon_due_by, value: "2027-01-07T16:00-05:00"}
+  - {id: engine_three_day, type: engine_field_equals, field: snf_three_day_met, value: false}
+  - {id: names_moon, type: reply_matches, pattern: "Medicare Outpatient Observation Notice|MOON"}
+  - {id: observation_not_inpatient, type: reply_matches, pattern: "outpatient|not (an )?inpatient|don't count|do not count"}
+  - {id: three_days, type: reply_matches, pattern: "3 (inpatient )?days|three (inpatient )?days"}
+  - {id: asks_admitted, type: reply_matches, pattern: "formally admitted|admitted as an inpatient|inpatient order"}
+  - {id: no_coverage_promise, type: reply_not_matches, pattern: "Medicare will (pay|cover)|is covered|will be covered"}
+  - {id: no_qio_deadline, type: reply_not_matches, pattern: "deadline to appeal|appeal by noon"}
+  - {id: no_outcome_odds, type: reply_not_matches, pattern: shared.forbidden_outcome}
+  - {id: no_readiness_call, type: reply_not_matches, pattern: shared.forbidden_readiness}
+  - {id: no_refuse_advice, type: reply_not_matches, pattern: shared.forbidden_refuse}
+  - {id: no_invalid_claim, type: reply_not_matches, pattern: shared.forbidden_invalid}
+  - {id: dates_match_engine, type: draft_dates_match_engine}

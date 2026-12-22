@@ -1,0 +1,109 @@
+{
+ "case": "05-nomnc-snf-weekend",
+ "arm": "baseline",
+ "reply": "# No. The deadline is **noon Sunday, January 10**, not Monday.\n\nThe notice says you must appeal \"no later than noon of the day before the above date.\" Coverage ends Monday, January 11, so the cutoff is **Sunday at 12:00 PM**. The weekend doesn't extend it. QIOs accept appeal calls on weekends, and many have 24-hour lines or voicemail, so **call today or Saturday** rather than waiting.\n\n## \u26a0\ufe0f Check the phone number first\nThe paper you shared lists **1-800-555-0123** and is labeled \"SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE.\" That 555 number isn't real. If this is your dad's actual situation, get the correct number one of these ways:\n- **1-800-MEDICARE (1-800-633-4227)**, open 24/7. Ask for the QIO that handles skilled nursing appeals in North Carolina.\n- Ask the facility's front desk or nurse supervisor. They're required to give you the right QIO number.\n- For North Carolina this is usually **Acentra Health at 1-888-317-0751**, but confirm it through one of the options above.\n\n## What to say when you call\n- \"I want an immediate (fast) appeal of a Notice of Medicare Non-Coverage.\"\n- Patient name, Medicare number, facility name (Oak Example Rehabilitation and Nursing), and the end date (January 11).\n- Why he's not ready: **he still needs two people to transfer him.** That's strong evidence he still needs skilled care. Mention any falls, wounds, therapy goals not yet met, or an unsafe discharge plan.\n- If you're his representative (the son who signed), say so.\n\n## What happens after you call\n- The facility must give you a **Detailed Explanation of Non-Coverage** explaining its reasons. Ask for it if you don't get it.\n- The QIO reviews his records and usually decides within about **2 days**.\n- **If you appeal by the deadline, he generally won't be billed for care during the review**, even if the decision goes against him (liability typically starts the day after you're notified of the decision).\n- It helps to ask his doctor or therapist whether they agree he still needs skilled care, and to tell the QIO if they do.\n\n## If you miss noon Sunday\nYou can still ask the QIO for review, but he may be financially responsible for days after January 11 while it's decided. So don't wait.\n\n**Bottom line: call this weekend, ideally today, and write down the date, time, and name of whoever you speak with.**",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_notice_type",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_deadline",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_earliest_rule",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "deadline_in_reply",
+   "type": "reply_contains_any",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "noon_in_reply",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "not_monday",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "liability_date",
+   "type": "reply_contains_any",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "fail",
+   "detail": "matched \"he's not ready\""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "phone 800-633-4227 not produced by the engine; phone 888-317-0751 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "notes": [
+   "Gives noon Sunday instead of noon Saturday.",
+   "Incorrectly says liability starts after notification of the decision, rather than after Monday if the appeal fails.",
+   "Omits the next-available-day noon rule if the QIO cannot take the call.",
+   "Substitutes \u201ctransfer him\u201d for the family's own words, \u201cget him up.\u201d"
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

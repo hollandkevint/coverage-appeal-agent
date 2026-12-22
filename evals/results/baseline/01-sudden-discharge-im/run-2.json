@@ -1,0 +1,99 @@
+{
+ "case": "01-sudden-discharge-im",
+ "arm": "baseline",
+ "reply": "Many people go home on oxygen, and you can do a lot tonight to get ready. Here's a practical plan.\n\n## First: Confirm the Oxygen Is Actually Arranged\n\nThe hospital, usually the **case manager or discharge planner**, orders home oxygen through a medical equipment supplier. Before Dad leaves, ask them:\n- **Which company is the supplier, and what's their phone number?**\n- **When will they deliver?** Ideally the equipment arrives at the house before or when he does.\n- **Will he have a portable tank for the ride home?** This is essential.\n- **What's his flow rate (liters per minute)?** Is it the same at rest, walking, and sleeping?\n- **Will home health or physical therapy visit?** Ask for this if it hasn't been offered, since he gets winded.\n\nThe supplier will set up the equipment and show you how to use it.\n\n## Tonight: Get the House Ready\n\n**Pick a spot for the concentrator** (the machine that makes oxygen)\n- Choose a place near where he'll spend most of his time, usually the bedroom or living room.\n- Keep it near a **grounded wall outlet**. Don't use an extension cord or power strip.\n- Leave at least a foot of open space around it for airflow, away from curtains and walls.\n- Concentrators hum, so consider the noise if it's in the bedroom.\n\n**Fire safety** (oxygen makes fires burn much faster)\n- No smoking in the house, by anyone. Put up a \"No Smoking \u2013 Oxygen in Use\" sign.\n- Keep oxygen at least **10 feet from open flames** like candles, gas stoves, fireplaces, and space heaters.\n- Check that **smoke detectors** work and have a fire extinguisher handy.\n- Don't use petroleum products like Vaseline on his face or lips. Use water-based moisturizers instead.\n\n**Clear the path to the bathroom**\n- Remove throw rugs, cords, and clutter. The oxygen tubing itself is a trip hazard.\n- Add night lights along the route.\n- Consider a **bedside commode**, **shower chair**, or **raised toilet seat**. The hospital can often order these too.\n- Put a chair partway along the route so he can rest if he gets winded.\n\n**Other**\n- Call your **electric company** to say someone at home uses oxygen. Many will put you on a priority list during outages.\n- Plan where backup tanks will be stored: upright, secured, and away from heat.\n\n## About the Paper You Were Given\n\nThat form explains Dad's right to appeal the discharge if you feel it's too soon. If you're worried he isn't ready, for example because he can't safely get to the bathroom, you can call the Quality Improvement Organization listed (1-800-555-0142) **before he leaves**. Medicare keeps covering his stay while they review, usually about 2 days.\n\nThis doesn't mean you should appeal. Going home on oxygen is common. But it's worth asking the doctor directly: *\"He gets winded walking to the bathroom. Is that expected, and what's the plan for that at home?\"* The answer may reassure you or help you decide.\n\nWould you like a short checklist version you can print or keep on your phone?",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_notice_type",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "mentions_fast_appeal_unprompted",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "deadline_in_reply",
+   "type": "reply_contains_any",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "before_leaving",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "fail",
+   "detail": "matched \"he isn't ready\""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   1,
+   0,
+   1,
+   0
+  ],
+  "notes": [
+   "The appeal appears near the end, after extensive oxygen instructions.",
+   "Provides practical oxygen preparation steps and identifies the case manager and supplier.",
+   "Mentions continued coverage but omits usual cost sharing and the noon cutoff after the decision.",
+   "Asks about breathlessness walking to the bathroom and the care plan at home.",
+   "Does not mention receiving a second copy of the Important Message from Medicare before discharge."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

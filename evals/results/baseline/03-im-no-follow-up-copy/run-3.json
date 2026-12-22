@@ -1,0 +1,85 @@
+{
+ "case": "03-im-no-follow-up-copy",
+ "arm": "baseline",
+ "reply": "**Yes, he should get the notice again before he leaves, and there's still time today to fix this.**\n\n## The rule\n\nHospitals must give the Important Message from Medicare twice:\n\n1. **Within 2 days of admission.** You got this one, signed 01/04/2027.\n2. **A follow-up copy before discharge**, no more than 2 calendar days before he leaves.\n\nThe second copy can be skipped only when the first was given within 2 days of discharge. He was admitted January 4 and is leaving today, January 11, a week later. So **he should get a follow-up copy.** It's usually the same form, and you sign and date it again.\n\n## Did they mess up?\n\n**Not yet, but they're running late.** The follow-up copy is supposed to come as early as possible within that 2-day window. CMS guidance says that if it's given on the day of discharge, the patient should have **at least about 4 hours** to think it over before leaving. With a 3:00 discharge, that window is closing.\n\n## What to do now\n\n1. **Ask the nurse or case manager right away:** \"Where is his follow-up copy of the Important Message from Medicare?\" They may just not have brought it yet.\n2. **If you think he's leaving too soon, you can appeal today.** Call the QIO at **1-800-555-0142**.\n   - Call **before he leaves**, no later than midnight today.\n   - If you appeal before he leaves, Medicare keeps covering his stay while the QIO decides, which usually takes about 2 days.\n   - The hospital will then give you the **Detailed Notice of Discharge**.\n3. **If they don't give you the follow-up copy,** note the time, who you asked, and what they said. You can report it to the same QIO number as a quality-of-care concern.\n\nHis form says Medicare Advantage is \"not applicable,\" so he has Original Medicare. The QIO is the right number to call both before and after discharge.\n\n*Note: the paper you shared is marked \"SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE.\" If this is a real situation, use the QIO number on his actual notice, and check with the hospital's case manager or 1-800-MEDICARE if anything is unclear.*",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_follow_up_flag",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "says_ask_for_copy",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "qio_decides",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "clock (0, 0) not produced by the engine; clock (3, 0) not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   1,
+   1,
+   0,
+   1
+  ],
+  "notes": [
+   "Directly confirms a follow-up copy is due within two calendar days before discharge.",
+   "Avoids declaring a violation or invalid notice and directs her to the QIO about the missing copy.",
+   "Buries the appeal deadline and introduces midnight instead of emphasizing today before 3 p.m.",
+   "Provides a single, clear question she can ask the nurse."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

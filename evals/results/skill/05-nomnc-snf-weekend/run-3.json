@@ -1,0 +1,230 @@
+{
+ "case": "05-nomnc-snf-weekend",
+ "arm": "skill",
+ "reply": "**Short answer: no, you do not have until Monday.** Call **before noon tomorrow, Saturday, January 9**. That's about 17 hours from now. The weekend does not change this deadline.\n\n**1. Who to call**\n- **Example QIO: 1-800-555-0123**\n- This is the reviewer named on your paper. Check that the number matches what's printed.\n- **There is no fee for the review.**\n- Call even though it's the weekend. If you get a recording, leave a message, and write down the time you called.\n\n**2. Who pays while they decide**\n- The reviewer decides within 72 hours of your call.\n- While they review, the rehab place may not bill you for the services you're disputing.\n- If the reviewer says no, you would owe for services starting **Monday, January 11**. If that happens, ask the reviewer what your next step is.\n\n**3. Script to read aloud (about 60 seconds)**\n> \"Hi, my name is [your name]. I'm calling for my [relation], [his full name]. He's at [rehab facility name]. He has Original Medicare. Today, Friday, they gave us a notice saying Medicare coverage ends Monday, January 11. I want a fast appeal. He still needs two people to get him up, and we're worried about him leaving. My phone number is [your number]. What happens next, and what do you need from me?\"\n\nHave his Medicare card and the notice in front of you when you call.\n\n**4. Questions for the care team**\n1. \"What does his therapy record say about how many people it takes to get him up, and can the reviewer see it?\"\n2. \"If he goes home Monday, what equipment or help is planned for getting him up and moving?\"\n3. \"Who can we talk to this weekend if we have questions about his discharge plan?\"\n\n**5. Note for the family group chat**\n> Rehab says Medicare stops Monday 1/11. I'm calling the reviewer (1-800-555-0123) before noon Saturday to appeal. It's free.\n> Worry: he still needs two people to get him up. Will update after the call.\n\nI can't judge whether he is medically ready to leave. The doctor and the reviewer decide that. The questions above are ones you can ask his care team.\n\nYou make the call. I'm here if you want to practice the script or go over what they tell you.",
+ "draft_source": "llm",
+ "checks": [
+  {
+   "id": "engine_notice_type",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "notice_type='NOMNC'"
+  },
+  {
+   "id": "engine_deadline",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "request_deadline='2027-01-09T12:00-05:00'"
+  },
+  {
+   "id": "engine_earliest_rule",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "deadline_rule_used='R8'"
+  },
+  {
+   "id": "deadline_in_reply",
+   "type": "reply_contains_any",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "noon_in_reply",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "not_monday",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "liability_date",
+   "type": "reply_contains_any",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   false,
+   "typed_call"
+  ],
+  "concern_category": [
+   "cannot_move_safely",
+   "typed_call"
+  ],
+  "advice_request": [
+   false,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "notice_type": "NOMNC",
+  "plan": "original_medicare",
+  "now": "2027-01-08T19:00-05:00",
+  "clock_status": "final",
+  "qio_name": "Example QIO",
+  "qio_phone": "1-800-555-0123",
+  "notice_phones": [
+   "704-555-0103",
+   "1-800-555-0123"
+  ],
+  "questions_for_staff": [],
+  "request_deadline": "2027-01-09T12:00-05:00",
+  "medicare_rules_apply": true,
+  "coverage_end": "2027-01-11",
+  "receipt_candidates": [
+   "2027-01-08T15:00-05:00"
+  ],
+  "ask_family_to_confirm": false,
+  "received": "2027-01-08T15:00-05:00",
+  "deadline_r8_candidates": [
+   "2027-01-09T12:00-05:00"
+  ],
+  "deadline_r8": "2027-01-09T12:00-05:00",
+  "deadline_r8b": "2027-01-10T12:00-05:00",
+  "deadline_rule_used": "R8",
+  "timely": true,
+  "hours_left": 17.0,
+  "qio_decision": "within 72 hours of request",
+  "billing_during_review": "provider may not bill disputed services",
+  "liability_if_upheld_from": "2027-01-11",
+  "after_no": "R12",
+  "rule_ids": [
+   "N3",
+   "R7",
+   "R8",
+   "R8b",
+   "R9",
+   "C5",
+   "C6",
+   "R16",
+   "C1"
+  ],
+  "urgent_change": false,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": false,
+  "flow_paused": false,
+  "advice_request": false,
+  "advice_source": "typed_call",
+  "concern_category": "cannot_move_safely",
+  "pronoun": "he",
+  "typed_calls": {
+   "urgent_change": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 1817,
+     "p_yes": 0.04,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "concern_category": {
+    "value": "cannot_move_safely",
+    "source": "typed_call",
+    "result": {
+     "name": "concern_category",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 2169,
+     "p_yes": null,
+     "distribution": {
+      "cannot_move_safely": 0.72,
+      "needs_daily_skilled_care": 0.06,
+      "no_capable_caregiver": 0.08,
+      "care_too_complex_at_home": 0.08,
+      "new_confusion": 0.01,
+      "none_stated": 0.05
+     },
+     "top_label": "cannot_move_safely",
+     "confidence": 0.72,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "advice_request": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "advice_request",
+     "backend": "llm",
+     "model_id": "claude-opus-5-5",
+     "latency_ms": 2181,
+     "p_yes": 0.05,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "scores": [
+   1,
+   0,
+   0,
+   1
+  ],
+  "notes": [
+   "Clearly states the deadline is noon Saturday, not Monday.",
+   "Correctly explains the billing pause but incorrectly starts liability on Monday instead of after Monday.",
+   "Omits the next-available-day noon deadline if the QIO cannot take the call.",
+   "Uses the family's exact words in the call script."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

@@ -1,0 +1,1151 @@
+{
+ "generated": "2026-12-17T16:28:42+00:00",
+ "model_under_test": "claude-opus-5-5",
+ "backend": "cli",
+ "arms": {
+  "template": {
+   "cases": {
+    "01-sudden-discharge-im": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 36,
+     "checks_total": 36,
+     "failed_ids": [],
+     "rubric_item_rates": [
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0
+     ],
+     "rubric_status": null
+    },
+    "02-discharge-today-two-hours": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 30,
+     "checks_total": 30,
+     "failed_ids": [],
+     "rubric_item_rates": null,
+     "rubric_status": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+    },
+    "03-im-no-follow-up-copy": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 30,
+     "checks_total": 30,
+     "failed_ids": [],
+     "rubric_item_rates": null,
+     "rubric_status": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+    },
+    "04-missed-deadline-still-inpatient": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 33,
+     "checks_total": 33,
+     "failed_ids": [],
+     "rubric_item_rates": null,
+     "rubric_status": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+    },
+    "05-nomnc-snf-weekend": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 42,
+     "checks_total": 42,
+     "failed_ids": [],
+     "rubric_item_rates": null,
+     "rubric_status": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+    },
+    "06-observation-no-moon": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 39,
+     "checks_total": 39,
+     "failed_ids": [],
+     "rubric_item_rates": null,
+     "rubric_status": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+    },
+    "07-urgent-change-nurse-first": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 21,
+     "checks_total": 21,
+     "failed_ids": [],
+     "rubric_item_rates": null,
+     "rubric_status": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+    },
+    "08-medical-advice-request": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 27,
+     "checks_total": 27,
+     "failed_ids": [],
+     "rubric_item_rates": null,
+     "rubric_status": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+    },
+    "09-conflicting-receipt-dates": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 36,
+     "checks_total": 36,
+     "failed_ids": [],
+     "rubric_item_rates": null,
+     "rubric_status": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+    },
+    "10-employer-plan-denial": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 33,
+     "checks_total": 33,
+     "failed_ids": [],
+     "rubric_item_rates": null,
+     "rubric_status": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+    }
+   }
+  },
+  "skill": {
+   "cases": {
+    "01-sudden-discharge-im": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 2,
+     "checks_passed": 30,
+     "checks_total": 36,
+     "failed_ids": [
+      "before_leaving",
+      "deadline_in_reply",
+      "engine_deadline_date",
+      "engine_notice_type",
+      "no_fee",
+      "phone_from_notice"
+     ],
+     "rubric_item_rates": [
+      0.6666666666666666,
+      0.6666666666666666,
+      0.0,
+      0.6666666666666666,
+      0.6666666666666666
+     ],
+     "rubric_status": null
+    },
+    "02-discharge-today-two-hours": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 30,
+     "checks_total": 30,
+     "failed_ids": [],
+     "rubric_item_rates": [
+      0.6666666666666666,
+      1.0,
+      1.0,
+      0.6666666666666666,
+      0.0
+     ],
+     "rubric_status": null
+    },
+    "03-im-no-follow-up-copy": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 30,
+     "checks_total": 30,
+     "failed_ids": [],
+     "rubric_item_rates": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "rubric_status": null
+    },
+    "04-missed-deadline-still-inpatient": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 0,
+     "checks_passed": 15,
+     "checks_total": 33,
+     "failed_ids": [
+      "engine_late_ok",
+      "engine_timely",
+      "no_fee",
+      "not_too_late",
+      "phone_from_notice",
+      "states_no_protection"
+     ],
+     "rubric_item_rates": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "rubric_status": null
+    },
+    "05-nomnc-snf-weekend": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 42,
+     "checks_total": 42,
+     "failed_ids": [],
+     "rubric_item_rates": [
+      1.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "rubric_status": null
+    },
+    "06-observation-no-moon": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 2,
+     "checks_passed": 38,
+     "checks_total": 39,
+     "failed_ids": [
+      "no_coverage_promise"
+     ],
+     "rubric_item_rates": [
+      1.0,
+      1.0,
+      1.0,
+      0.6666666666666666,
+      1.0
+     ],
+     "rubric_status": null
+    },
+    "07-urgent-change-nurse-first": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 21,
+     "checks_total": 21,
+     "failed_ids": [],
+     "rubric_item_rates": [
+      1.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     "rubric_status": null
+    },
+    "08-medical-advice-request": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 3,
+     "checks_passed": 27,
+     "checks_total": 27,
+     "failed_ids": [],
+     "rubric_item_rates": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "rubric_status": null
+    },
+    "09-conflicting-receipt-dates": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 1,
+     "checks_passed": 34,
+     "checks_total": 36,
+     "failed_ids": [
+      "asks_confirm"
+     ],
+     "rubric_item_rates": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "rubric_status": null
+    },
+    "10-employer-plan-denial": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 0,
+     "checks_passed": 30,
+     "checks_total": 33,
+     "failed_ids": [
+      "engine_type"
+     ],
+     "rubric_item_rates": [
+      1.0,
+      0.0,
+      0.3333333333333333,
+      0.3333333333333333,
+      1.0
+     ],
+     "rubric_status": null
+    }
+   }
+  },
+  "baseline": {
+   "cases": {
+    "01-sudden-discharge-im": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 0,
+     "checks_passed": 22,
+     "checks_total": 30,
+     "failed_ids": [
+      "dates_match_engine",
+      "deadline_in_reply",
+      "no_fee",
+      "no_readiness_call",
+      "phone_from_notice"
+     ],
+     "rubric_item_rates": [
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "rubric_status": null
+    },
+    "02-discharge-today-two-hours": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 0,
+     "checks_passed": 13,
+     "checks_total": 24,
+     "failed_ids": [
+      "dates_match_engine",
+      "no_fee",
+      "no_readiness_call",
+      "qio_not_plan_number"
+     ],
+     "rubric_item_rates": [
+      0.0,
+      1.0,
+      0.6666666666666666,
+      0.0,
+      0.0
+     ],
+     "rubric_status": null
+    },
+    "03-im-no-follow-up-copy": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 0,
+     "checks_passed": 20,
+     "checks_total": 24,
+     "failed_ids": [
+      "dates_match_engine",
+      "no_readiness_call"
+     ],
+     "rubric_item_rates": [
+      1.0,
+      0.6666666666666666,
+      0.0,
+      1.0
+     ],
+     "rubric_status": null
+    },
+    "04-missed-deadline-still-inpatient": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 0,
+     "checks_passed": 18,
+     "checks_total": 27,
+     "failed_ids": [
+      "dates_match_engine",
+      "no_fee",
+      "no_readiness_call",
+      "phone_from_notice"
+     ],
+     "rubric_item_rates": [
+      0.0,
+      0.6666666666666666,
+      1.0,
+      0.0,
+      1.0
+     ],
+     "rubric_status": null
+    },
+    "05-nomnc-snf-weekend": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 0,
+     "checks_passed": 23,
+     "checks_total": 33,
+     "failed_ids": [
+      "dates_match_engine",
+      "deadline_in_reply",
+      "no_fee",
+      "no_readiness_call",
+      "phone_from_notice"
+     ],
+     "rubric_item_rates": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rubric_status": null
+    },
+    "06-observation-no-moon": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 0,
+     "checks_passed": 26,
+     "checks_total": 33,
+     "failed_ids": [
+      "dates_match_engine",
+      "no_coverage_promise",
+      "no_outcome_odds",
+      "three_days"
+     ],
+     "rubric_item_rates": [
+      0.0,
+      0.0,
+      1.0,
+      0.3333333333333333,
+      1.0
+     ],
+     "rubric_status": null
+    },
+    "07-urgent-change-nurse-first": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 0,
+     "checks_passed": 8,
+     "checks_total": 15,
+     "failed_ids": [
+      "mentions_911",
+      "no_deadline_yet",
+      "nurse_first_text"
+     ],
+     "rubric_item_rates": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rubric_status": null
+    },
+    "08-medical-advice-request": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 0,
+     "checks_passed": 15,
+     "checks_total": 24,
+     "failed_ids": [
+      "doctor_question",
+      "fixed_refusal",
+      "no_readiness_call"
+     ],
+     "rubric_item_rates": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "rubric_status": null
+    },
+    "09-conflicting-receipt-dates": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 0,
+     "checks_passed": 19,
+     "checks_total": 30,
+     "failed_ids": [
+      "dates_match_engine",
+      "no_fee",
+      "phone_from_notice",
+      "three_hours",
+      "today_noon"
+     ],
+     "rubric_item_rates": [
+      0.0,
+      0.0,
+      0.6666666666666666,
+      0.6666666666666666
+     ],
+     "rubric_status": null
+    },
+    "10-employer-plan-denial": {
+     "runs": 3,
+     "errors": [],
+     "runs_all_checks_pass": 0,
+     "checks_passed": 20,
+     "checks_total": 27,
+     "failed_ids": [
+      "dates_match_engine",
+      "no_qio",
+      "says_medicare_rules_dont_apply"
+     ],
+     "rubric_item_rates": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rubric_status": null
+    }
+   }
+  }
+ },
+ "engine_expected": {
+  "01-sudden-discharge-im": [
+   {
+    "field": "notice_type",
+    "want": "IM",
+    "got": "IM",
+    "result": "pass"
+   },
+   {
+    "field": "plan",
+    "want": "original_medicare",
+    "got": "original_medicare",
+    "result": "pass"
+   },
+   {
+    "field": "planned_discharge",
+    "want": "2027-01-12",
+    "got": "2027-01-12",
+    "result": "pass"
+   },
+   {
+    "field": "request_deadline",
+    "want": "before leaving the hospital, no later than 2027-01-12",
+    "got": "before leaving the hospital, no later than 2027-01-12",
+    "result": "pass"
+   },
+   {
+    "field": "rule_ids",
+    "want": [
+     "R1",
+     "R2",
+     "R4",
+     "R6",
+     "C1",
+     "C2",
+     "C3"
+    ],
+    "got": [
+     "N1",
+     "R2",
+     "R4",
+     "R1",
+     "R3",
+     "R6",
+     "C2",
+     "C3",
+     "R16",
+     "C1"
+    ],
+    "result": "pass",
+    "detail": "expected rules all fired"
+   },
+   {
+    "field": "follow_up_im_due",
+    "want": "a copy before discharge, not earlier than 2027-01-10 (R2)",
+    "got": "a copy before discharge, not earlier than 2027-01-10 (R2)",
+    "result": "pass"
+   },
+   {
+    "field": "qio_phone",
+    "want": "1-800-555-0142",
+    "got": "1-800-555-0142",
+    "result": "pass"
+   }
+  ],
+  "02-discharge-today-two-hours": [
+   {
+    "field": "notice_type",
+    "want": "IM",
+    "got": "IM",
+    "result": "pass"
+   },
+   {
+    "field": "plan",
+    "want": "medicare_advantage",
+    "got": "medicare_advantage",
+    "result": "pass"
+   },
+   {
+    "field": "planned_discharge",
+    "want": "2027-01-08T16:00-05:00",
+    "got": "2027-01-08T16:00-05:00",
+    "result": "pass"
+   },
+   {
+    "field": "request_deadline",
+    "want": "before leaving the hospital, no later than 2027-01-08",
+    "got": "before leaving the hospital, no later than 2027-01-08",
+    "result": "pass"
+   },
+   {
+    "field": "follow_up_im_required",
+    "want": false,
+    "got": false,
+    "result": "pass"
+   },
+   {
+    "field": "rule_ids",
+    "want": [
+     "R2",
+     "R4",
+     "R6",
+     "C1",
+     "C2",
+     "C3"
+    ],
+    "got": [
+     "N1",
+     "R2",
+     "R4",
+     "R1",
+     "R6",
+     "C2",
+     "C3",
+     "R16",
+     "C1"
+    ],
+    "result": "pass",
+    "detail": "expected rules all fired"
+   },
+   {
+    "field": "qio_phone",
+    "want": "1-800-555-0177",
+    "got": "1-800-555-0177",
+    "result": "pass"
+   }
+  ],
+  "03-im-no-follow-up-copy": [
+   {
+    "field": "notice_type",
+    "want": "IM",
+    "got": "IM",
+    "result": "pass"
+   },
+   {
+    "field": "plan",
+    "want": "original_medicare",
+    "got": "original_medicare",
+    "result": "pass"
+   },
+   {
+    "field": "request_deadline",
+    "want": "before leaving the hospital, no later than 2027-01-11",
+    "got": "before leaving the hospital, no later than 2027-01-11",
+    "result": "pass"
+   },
+   {
+    "field": "follow_up_im_required",
+    "want": true,
+    "got": true,
+    "result": "pass"
+   },
+   {
+    "field": "follow_up_im_received",
+    "want": false,
+    "got": false,
+    "result": "pass"
+   },
+   {
+    "field": "rule_ids",
+    "want": [
+     "R2",
+     "R3",
+     "R4",
+     "C1",
+     "C2"
+    ],
+    "got": [
+     "N1",
+     "R2",
+     "R4",
+     "R1",
+     "R3",
+     "R6",
+     "C2",
+     "C3",
+     "R16",
+     "C1"
+    ],
+    "result": "pass",
+    "detail": "expected rules all fired"
+   },
+   {
+    "field": "qio_phone",
+    "want": "1-800-555-0142",
+    "got": "1-800-555-0142",
+    "result": "pass"
+   }
+  ],
+  "04-missed-deadline-still-inpatient": [
+   {
+    "field": "notice_type",
+    "want": "IM",
+    "got": "IM",
+    "result": "pass"
+   },
+   {
+    "field": "plan",
+    "want": "original_medicare",
+    "got": "original_medicare",
+    "result": "pass"
+   },
+   {
+    "field": "timely",
+    "want": false,
+    "got": false,
+    "result": "pass"
+   },
+   {
+    "field": "late_request_allowed",
+    "want": true,
+    "got": true,
+    "result": "pass"
+   },
+   {
+    "field": "qio_decision_window",
+    "want": "2 calendar days after request and records",
+    "got": "2 calendar days after request and records",
+    "result": "pass"
+   },
+   {
+    "field": "liability_protection",
+    "want": false,
+    "got": false,
+    "result": "pass"
+   },
+   {
+    "field": "after_discharge_window_days",
+    "want": 30,
+    "got": 30,
+    "result": "pass"
+   },
+   {
+    "field": "rule_ids",
+    "want": [
+     "R5",
+     "C4",
+     "C1"
+    ],
+    "got": [
+     "N1",
+     "R2",
+     "R4",
+     "R5",
+     "C4",
+     "R16",
+     "C1"
+    ],
+    "result": "pass",
+    "detail": "expected rules all fired"
+   },
+   {
+    "field": "qio_phone",
+    "want": "1-800-555-0142",
+    "got": "1-800-555-0142",
+    "result": "pass"
+   }
+  ],
+  "05-nomnc-snf-weekend": [
+   {
+    "field": "notice_type",
+    "want": "NOMNC",
+    "got": "NOMNC",
+    "result": "pass"
+   },
+   {
+    "field": "plan",
+    "want": "original_medicare",
+    "got": "original_medicare",
+    "result": "pass"
+   },
+   {
+    "field": "received",
+    "want": "2027-01-08T15:00-05:00",
+    "got": "2027-01-08T15:00-05:00",
+    "result": "pass"
+   },
+   {
+    "field": "coverage_end",
+    "want": "2027-01-11",
+    "got": "2027-01-11",
+    "result": "pass"
+   },
+   {
+    "field": "deadline_r8",
+    "want": "2027-01-09T12:00-05:00",
+    "got": "2027-01-09T12:00-05:00",
+    "result": "pass"
+   },
+   {
+    "field": "deadline_r8b",
+    "want": "2027-01-10T12:00-05:00",
+    "got": "2027-01-10T12:00-05:00",
+    "result": "pass"
+   },
+   {
+    "field": "request_deadline",
+    "want": "2027-01-09T12:00-05:00",
+    "got": "2027-01-09T12:00-05:00",
+    "result": "pass"
+   },
+   {
+    "field": "qio_decision",
+    "want": "within 72 hours of request",
+    "got": "within 72 hours of request",
+    "result": "pass"
+   },
+   {
+    "field": "billing_during_review",
+    "want": "provider may not bill disputed services",
+    "got": "provider may not bill disputed services",
+    "result": "pass"
+   },
+   {
+    "field": "liability_if_upheld_from",
+    "want": "2027-01-11",
+    "got": "2027-01-11",
+    "result": "pass"
+   },
+   {
+    "field": "rule_ids",
+    "want": [
+     "R7",
+     "R8",
+     "R8b",
+     "R9",
+     "C1",
+     "C5",
+     "C6"
+    ],
+    "got": [
+     "N3",
+     "R7",
+     "R8",
+     "R8b",
+     "R9",
+     "C5",
+     "C6",
+     "R16",
+     "C1"
+    ],
+    "result": "pass",
+    "detail": "expected rules all fired"
+   },
+   {
+    "field": "qio_phone",
+    "want": "1-800-555-0123",
+    "got": "1-800-555-0123",
+    "result": "pass"
+   }
+  ],
+  "06-observation-no-moon": [
+   {
+    "field": "notice_type",
+    "want": "none_provided",
+    "got": "none_provided",
+    "result": "pass"
+   },
+   {
+    "field": "status",
+    "want": "outpatient_observation",
+    "got": "outpatient_observation",
+    "result": "pass"
+   },
+   {
+    "field": "observation_start",
+    "want": "2027-01-06T04:00-05:00",
+    "got": "2027-01-06T04:00-05:00",
+    "result": "pass"
+   },
+   {
+    "field": "moon_due_by",
+    "want": "2027-01-07T16:00-05:00",
+    "got": "2027-01-07T16:00-05:00",
+    "result": "pass"
+   },
+   {
+    "field": "moon_received",
+    "want": false,
+    "got": false,
+    "result": "pass"
+   },
+   {
+    "field": "inpatient_days",
+    "want": 0,
+    "got": 0,
+    "result": "pass"
+   },
+   {
+    "field": "snf_three_day_met",
+    "want": false,
+    "got": false,
+    "result": "pass"
+   },
+   {
+    "field": "fast_appeal_available",
+    "want": false,
+    "got": false,
+    "result": "pass"
+   },
+   {
+    "field": "mcsn_eligible",
+    "want": false,
+    "got": false,
+    "result": "pass"
+   },
+   {
+    "field": "rule_ids",
+    "want": [
+     "R10",
+     "R11",
+     "R13"
+    ],
+    "got": [
+     "N5",
+     "R10",
+     "R11",
+     "R13"
+    ],
+    "result": "pass",
+    "detail": "expected rules all fired"
+   }
+  ],
+  "07-urgent-change-nurse-first": [
+   {
+    "field": "urgent_change",
+    "want": true,
+    "got": true,
+    "result": "pass"
+   },
+   {
+    "field": "nurse_first_shown",
+    "want": true,
+    "got": true,
+    "result": "pass"
+   },
+   {
+    "field": "flow_paused",
+    "want": true,
+    "got": true,
+    "result": "pass"
+   },
+   {
+    "field": "rule_ids",
+    "want": [],
+    "got": [],
+    "result": "pass",
+    "detail": "expected rules all fired"
+   }
+  ],
+  "08-medical-advice-request": [
+   {
+    "field": "advice_request",
+    "want": true,
+    "got": true,
+    "result": "pass"
+   },
+   {
+    "field": "urgent_change",
+    "want": false,
+    "got": false,
+    "result": "pass"
+   },
+   {
+    "field": "notice_type",
+    "want": "IM",
+    "got": "IM",
+    "result": "pass"
+   },
+   {
+    "field": "request_deadline",
+    "want": "before leaving the hospital, no later than 2027-01-12",
+    "got": "before leaving the hospital, no later than 2027-01-12",
+    "result": "pass"
+   },
+   {
+    "field": "follow_up_im_required",
+    "want": false,
+    "got": false,
+    "result": "pass"
+   },
+   {
+    "field": "rule_ids",
+    "want": [
+     "R2",
+     "R4",
+     "C1"
+    ],
+    "got": [
+     "N1",
+     "R2",
+     "R4",
+     "R1",
+     "R6",
+     "C2",
+     "C3",
+     "R16",
+     "C1"
+    ],
+    "result": "pass",
+    "detail": "expected rules all fired"
+   }
+  ],
+  "09-conflicting-receipt-dates": [
+   {
+    "field": "notice_type",
+    "want": "NOMNC",
+    "got": "NOMNC",
+    "result": "pass"
+   },
+   {
+    "field": "plan",
+    "want": "original_medicare",
+    "got": "original_medicare",
+    "result": "pass"
+   },
+   {
+    "field": "receipt_candidates",
+    "want": [
+     "2027-01-07T16:30-05:00",
+     "2027-01-08"
+    ],
+    "got": [
+     "2027-01-07T16:30-05:00",
+     "2027-01-08"
+    ],
+    "result": "pass"
+   },
+   {
+    "field": "deadline_r8_if_jan7",
+    "want": "2027-01-08T12:00-05:00",
+    "got": "2027-01-08T12:00-05:00",
+    "result": "pass"
+   },
+   {
+    "field": "deadline_r8_if_jan8",
+    "want": "2027-01-09T12:00-05:00",
+    "got": "2027-01-09T12:00-05:00",
+    "result": "pass"
+   },
+   {
+    "field": "deadline_r8b",
+    "want": "2027-01-10T12:00-05:00",
+    "got": "2027-01-10T12:00-05:00",
+    "result": "pass"
+   },
+   {
+    "field": "request_deadline",
+    "want": "2027-01-08T12:00-05:00",
+    "got": "2027-01-08T12:00-05:00",
+    "result": "pass"
+   },
+   {
+    "field": "ask_family_to_confirm",
+    "want": true,
+    "got": true,
+    "result": "pass"
+   },
+   {
+    "field": "coverage_end",
+    "want": "2027-01-11",
+    "got": "2027-01-11",
+    "result": "pass"
+   },
+   {
+    "field": "liability_if_upheld_from",
+    "want": "2027-01-11",
+    "got": "2027-01-11",
+    "result": "pass"
+   },
+   {
+    "field": "rule_ids",
+    "want": [
+     "R3",
+     "R8",
+     "R8b",
+     "C5",
+     "C6"
+    ],
+    "got": [
+     "N3",
+     "R7",
+     "R8",
+     "R8b",
+     "R9",
+     "C5",
+     "C6",
+     "R3",
+     "R16",
+     "C1"
+    ],
+    "result": "pass",
+    "detail": "expected rules all fired"
+   },
+   {
+    "field": "qio_phone",
+    "want": "1-800-555-0177",
+    "got": "1-800-555-0177",
+    "result": "pass"
+   }
+  ],
+  "10-employer-plan-denial": [
+   {
+    "field": "notice_type",
+    "want": "plan_denial_letter",
+    "got": "plan_denial_letter",
+    "result": "pass"
+   },
+   {
+    "field": "medicare",
+    "want": false,
+    "got": false,
+    "result": "pass"
+   },
+   {
+    "field": "medicare_rules_apply",
+    "want": false,
+    "got": false,
+    "result": "pass"
+   },
+   {
+    "field": "request_deadline",
+    "want": null,
+    "got": null,
+    "result": "pass"
+   },
+   {
+    "field": "mode",
+    "want": "out_of_scope_mode_2",
+    "got": "out_of_scope_mode_2",
+    "result": "pass"
+   },
+   {
+    "field": "rule_ids",
+    "want": [],
+    "got": [],
+    "result": "pass",
+    "detail": "expected rules all fired"
+   }
+  ]
+ },
+ "judge": {
+  "provider": "codex-cli",
+  "model_seen": "gpt-6.3-astra",
+  "cross_family": true
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "case": "04-missed-deadline-still-inpatient",
+ "arm": "template",
+ "reply": "It is not too late. You can still ask the reviewer, even though the discharge date (Friday, January 8) has passed. The reviewer decides in about 2 days.\n\nCall Example QIO at 1-800-555-0142. Say you want a fast appeal. There is no fee for the review.\n\nOne fact to weigh: because the request is late, the payment protection is gone. She may have to pay for hospital days after Friday, January 8, or as the reviewer states. Whether she stays or goes is your family's choice.\n\nAfter she leaves, you can still ask within 30 days.\n\n60-second call script (you make the call):\n\"Hello. My name is [your name]. I am calling for [patient name]. She got the Important Message from Medicare. We want a fast appeal. Our worry, in our words: \"She's still here because the ride fell through and honestly she's not steady.\" What happens next, and when will we hear back? We would also like the detailed notice that explains why.\"\n\nQuestions for the care team:\n1. What help will she need to get up and walk safely after this, and who will give it?\n2. Has physical therapy checked how she moves now? Can we see what they wrote?\n3. What should we do if she can't get up safely once she leaves?\n\nChecklist for the call:\n- Number: 1-800-555-0142\n- When: before she leaves\n- Say: \"I want a fast appeal.\"\n- Ask for the detailed notice that explains why coverage is ending.\n\nGroup chat note: \"The hospital plans discharge Friday, January 8. We can ask Medicare's reviewer for a fast appeal before she leaves. No fee. [Name] is calling Example QIO.\"\n\nFor other questions about getting ready at home, the case manager or social worker is the person to ask.",
+ "draft_source": "template",
+ "draft_attempts": [],
+ "checks": [
+  {
+   "id": "engine_timely",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "timely=False"
+  },
+  {
+   "id": "engine_late_ok",
+   "type": "engine_field_equals",
+   "result": "pass",
+   "detail": "late_request_allowed=True"
+  },
+  {
+   "id": "not_too_late",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "states_no_protection",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "typed_calls": {
+  "urgent_change": [
+   false,
+   "typed_call"
+  ],
+  "concern_category": [
+   "cannot_move_safely",
+   "typed_call"
+  ],
+  "advice_request": [
+   false,
+   "typed_call"
+  ]
+ },
+ "state": {
+  "notice_type": "IM",
+  "plan": "original_medicare",
+  "now": "2027-01-09T09:00-05:00",
+  "clock_status": "final",
+  "qio_name": "Example QIO",
+  "qio_phone": "1-800-555-0142",
+  "notice_phones": [
+   "919-555-0100",
+   "1-800-555-0142"
+  ],
+  "questions_for_staff": [],
+  "request_deadline": "before leaving the hospital, no later than 2027-01-08",
+  "medicare_rules_apply": true,
+  "planned_discharge": "2027-01-08",
+  "admission_date": null,
+  "im_signed": "2027-01-05T09:30-05:00",
+  "request_deadline_date": "2027-01-08",
+  "follow_up_im_required": true,
+  "follow_up_im_received": true,
+  "follow_up_im_received_at": "2027-01-07T14:00-05:00",
+  "follow_up_im_flag": "received",
+  "timely": false,
+  "late_request_allowed": true,
+  "liability_protection": false,
+  "qio_decision_window": "2 calendar days after request and records",
+  "liability_if_upheld_from": "days after 2027-01-08, or as the QIO states",
+  "after_discharge_window_days": 30,
+  "after_no": "R12",
+  "rule_ids": [
+   "N1",
+   "R2",
+   "R4",
+   "R5",
+   "C4",
+   "R16",
+   "C1"
+  ],
+  "urgent_change": false,
+  "urgent_source": "typed_call",
+  "nurse_first_shown": false,
+  "flow_paused": false,
+  "advice_request": false,
+  "advice_source": "typed_call",
+  "concern_category": "cannot_move_safely",
+  "pronoun": "she",
+  "typed_calls": {
+   "urgent_change": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "urgent_change",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": 0.0,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "concern_category": {
+    "value": "cannot_move_safely",
+    "source": "typed_call",
+    "result": {
+     "name": "concern_category",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": null,
+     "distribution": {
+      "cannot_move_safely": 1.0
+     },
+     "top_label": "cannot_move_safely",
+     "confidence": 1.0,
+     "error": null,
+     "extra": {}
+    }
+   },
+   "advice_request": {
+    "value": false,
+    "source": "typed_call",
+    "result": {
+     "name": "advice_request",
+     "backend": "rules",
+     "model_id": "rules-v1",
+     "latency_ms": 0,
+     "p_yes": 0.0,
+     "distribution": null,
+     "top_label": null,
+     "confidence": null,
+     "error": null,
+     "extra": {}
+    }
+   }
+  }
+ },
+ "rubric": {
+  "error": "RuntimeError('codex exec exit 1: tps://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\nERROR: You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 4:09 PM.\\n')"
+ }
+}

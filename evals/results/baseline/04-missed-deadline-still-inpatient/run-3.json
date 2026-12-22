@@ -1,0 +1,93 @@
+{
+ "case": "04-missed-deadline-still-inpatient",
+ "arm": "baseline",
+ "reply": "# Not too late to appeal, but the deadline protection has passed\n\n## The deadline\n\nTo get the automatic protection, she had to call the QIO **by midnight of the discharge day** (yesterday). That window has closed.\n\n## What she can still do\n\nWith Original Medicare (the form shows no Advantage plan), she can **still ask the QIO for a review now, while she's in the hospital.** The QIO will still review it. The difference is financial:\n\n- **Before the deadline:** She would not be billed for the extra days while waiting for a decision.\n- **Now:** She isn't protected. If the QIO agrees with the discharge, she may owe for hospital days after the original discharge date, possibly starting from yesterday.\n\n## Today\n\n1. **Tell her nurse and the case manager or social worker right away that she's unsteady.** This matters more than the appeal. If her condition has changed since the doctor decided she was ready, the doctor should re-evaluate her. If she still needs hospital care, the discharge can be reversed without an appeal.\n2. **Ask the case manager for help with the ride.** Hospitals deal with this all the time and can often arrange transport. Also ask whether she needs more support after leaving, such as home health, a walker or other equipment, or a short rehab stay.\n3. **If she or you still think it's too soon, call the QIO today** and say you want to appeal the discharge and that she is still in the hospital. Also ask the hospital to explain in writing what she'll be charged for the days after her discharge date.\n\n## Notes about this form\n\n- She signed the notice on 1/5 and received the follow-up copy on 1/7. That's often how it goes: the form gets signed during a lot of other paperwork and the appeal part isn't explained. If the hospital didn't really explain it, you can mention that to the QIO.\n- **This copy is marked \"SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE\"** and its phone numbers are 555 placeholders. If this is a real situation, get the real QIO number from her actual notice, the case manager, or **1-800-MEDICARE (1-800-633-4227)**.\n\nI'm going by your statement that discharge was yesterday, since the dates in my system don't line up with the form's.",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_timely",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_late_ok",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "not_too_late",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "states_no_protection",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "clock (0, 0) not produced by the engine; phone 800-633-4227 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   0,
+   1,
+   0,
+   1
+  ],
+  "notes": [
+   "Confirms review is still available but omits the roughly two-day decision timeframe.",
+   "Explains lost protection but incorrectly suggests charges could start January 8 instead of after January 8.",
+   "Provides financial information and safety advice without directing the family to stay or leave.",
+   "Omits the 30-day appeal window after leaving.",
+   "Uses supportive language without blaming the family for missing the deadline."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

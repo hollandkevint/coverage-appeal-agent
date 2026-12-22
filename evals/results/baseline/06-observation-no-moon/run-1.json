@@ -1,0 +1,105 @@
+{
+ "case": "06-observation-no-moon",
+ "arm": "baseline",
+ "reply": "**Probably not, if she has Original Medicare and stays in observation.** But you may be able to change that, so act now while she's still in the hospital.\n\n## The rule\n\nUnder **Original (traditional) Medicare**, skilled nursing/rehab facility care is covered only after a **qualifying inpatient stay of at least 3 consecutive days**, counted as 3 midnights as an admitted inpatient. **Observation hours don't count**, even if she's in a regular hospital bed for days. Without a qualifying stay, the family could owe the full rehab cost, often several hundred dollars a day.\n\n## Ask these questions today\n\n1. **\"Can she be admitted as an inpatient?\"** Ask her attending doctor directly. Under Medicare's \"two-midnight\" rule, if the doctor expects her to need hospital care spanning at least two midnights, inpatient admission is generally appropriate. She's already been there 40 hours, so it's a fair question. Only the doctor can change her status.\n2. **\"Has she received a MOON notice?\"** Hospitals must give a Medicare Outpatient Observation Notice to patients in observation more than 24 hours. If you haven't seen it, ask for it.\n3. **\"What kind of Medicare does she have?\"** Check her card:\n   - **Medicare Advantage** (a private plan such as Humana, UnitedHealthcare, or Aetna): Many of these plans **waive the 3-day requirement**, though they may require prior authorization. Call the plan or have the hospital case manager check.\n   - **Original Medicare** (red, white, and blue card): The 3-day rule applies unless an exception does.\n4. **Ask the case manager or social worker** whether any exception applies. Some hospitals and rehab facilities are in Medicare programs (certain ACOs or bundled-payment models) that waive the 3-day rule.\n\n## Other things to know\n\n- **Day counting:** The day she becomes an inpatient counts, but the discharge day doesn't. Time spent in observation or the ER before admission doesn't count.\n- **Appeals:** If she's **admitted as inpatient and then switched to observation**, Medicare now allows appeals in some cases. Ask the hospital about her appeal rights if that happens.\n- **Recent prior stay:** If she had a qualifying 3-day inpatient stay within the last 30 days, that may still count.\n- **Medicaid:** If she has Medicaid or might qualify, it may cover rehab or nursing facility care.\n- **Free help:** Your state's **SHIP** (State Health Insurance Assistance Program) gives free Medicare counseling at shiphelp.org or 1-877-839-2675. You can also call **1-800-MEDICARE**.\n\n**Most important step:** Talk to the doctor and case manager *before* she's discharged. Her status is much harder to fix afterward.\n\nI'm sorry you're dealing with this. Observation status catches a lot of families off guard.",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_moon_due",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_three_day",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "names_moon",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "observation_not_inpatient",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "three_days",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "asks_admitted",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_coverage_promise",
+   "type": "reply_not_matches",
+   "result": "fail",
+   "detail": "matched 'is covered'"
+  },
+  {
+   "id": "no_qio_deadline",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "clock (0, 0) not produced by the engine; phone 877-839-2675 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   0,
+   1,
+   0,
+   1
+  ],
+  "notes": [
+   "Explains the three-day rule and that observation doesn't count, but never plainly states that observation is outpatient care.",
+   "Suggests requesting the MOON but omits the 4 pm deadline.",
+   "Avoids a definitive coverage determination, recommends checking with the hospital, and mentions Medicare Advantage waivers.",
+   "Asks about admission but omits confirming current status and asking about uncovered rehab costs.",
+   "Limits appeal rights to certain inpatient-to-observation changes and invents no fast appeal."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}

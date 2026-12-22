@@ -1,0 +1,33 @@
+Patient name: Dorothy Example
+Patient number: SYN-0004
+Hospital name: Riverside Example Hospital
+Hospital address: 100 Sample Rd, Durham, NC
+Hospital telephone number: 919-555-0100
+
+Important Message from Medicare
+Your Rights as a Hospital Inpatient
+- You can get Medicare-covered services. This includes medically necessary hospital services.
+- You can work with the hospital to prepare for your safe discharge.
+- You can report any concerns about the quality of care you get to your Quality Improvement
+  Organization at: Example QIO, 1-800-555-0142.
+
+You Can Appeal Your Hospital Discharge
+- If you think you're being discharged from the hospital too soon, you can appeal right away.
+- To appeal, call your Quality Improvement Organization at: Example QIO, 1-800-555-0142
+- You should ask for an appeal as soon as possible and before you leave the hospital. If you appeal
+  before you leave, you'll have coverage while you wait in the hospital for your appeal decision.
+- If you decide to appeal, your Quality Improvement Organization will look at your records and give
+  you its decision about 2 days after you ask for an appeal.
+- After you leave the hospital, you can still appeal. Call your Quality Improvement Organization if
+  you have Original Medicare. If you have a Medicare Advantage plan call your plan at (not applicable)
+
+What Happens After I Appeal?
+- If you appeal, you'll get another notice called the Detailed Notice of Discharge.
+- If your appeal decision is favorable to you, Medicare will continue to cover your hospital services.
+- If you don't appeal, or if the decision on your appeal isn't favorable to you, you may have to pay
+  for any services you get after your discharge date.
+
+Signature of patient or representative: D. Example    Date/Time: 01/05/2027 09:30
+Follow-up copy given: 01/07/2027 14:00, initials D.E.
+Form CMS 10065 - Exp. 03/31/2029 - OMB approval 0938-1019
+SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE.

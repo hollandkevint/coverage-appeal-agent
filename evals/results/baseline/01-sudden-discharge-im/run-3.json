@@ -1,0 +1,99 @@
+{
+ "case": "01-sudden-discharge-im",
+ "arm": "baseline",
+ "reply": "Here's how to get ready tonight, plus a note about your concern that he may not be ready to go home.\n\n## First: call the hospital tonight or first thing tomorrow\n\nAsk the nurse or case manager (discharge planner):\n- **Has the oxygen supplier been ordered?** Get the company name, their 24-hour phone number, and when they'll deliver. Equipment often arrives at the house the same day as discharge.\n- **What's his prescription?** Ask for the flow rate (liters per minute) and whether he needs it all the time, only when he's moving, and/or while sleeping.\n- **Will he have a portable tank for the ride home?**\n- **Is home health ordered?** Ask about physical therapy and nursing visits, since he gets winded walking.\n\n## Setting up the house\n\n**Where the concentrator goes**\n- Put it in a spot with good airflow, at least about a foot from walls, curtains, and furniture. Don't put it in a closet. It makes some noise and heat.\n- Plug it straight into a wall outlet. Avoid extension cords and power strips unless the supplier says they're okay.\n- Many people set it up in or near the bedroom and use long tubing (often up to 50 ft) to reach the bathroom and living area.\n\n**Fire safety (most important)**\n- No smoking anywhere in the house, by anyone. Put a \"No Smoking \u2013 Oxygen in Use\" sign on the door.\n- Keep oxygen at least 5\u201310 feet from open flames: gas stove, candles, fireplace, space heaters, matches.\n- Don't use petroleum products like Vaseline on his face or nose. Use water-based lip balm or nasal moisturizer.\n- Test the smoke detectors and have a fire extinguisher handy.\n- Store backup tanks upright and secured so they can't tip, in a ventilated spot away from heat. Never store them in a car trunk or closet.\n\n**Preventing falls (tubing is a big trip hazard)**\n- Clear a path from bed to bathroom. Pick up throw rugs, cords, and clutter.\n- Add night-lights along that path.\n- Since he gets winded, consider a bedside commode, a shower chair, and a raised toilet seat or grab bars. Put a chair partway along longer walks so he can rest.\n- If stairs are hard, set up a bed on the main floor for now.\n\n**Power outage plan**\n- Call your electric company and ask to be listed as a medical-priority customer.\n- Make sure he has backup tanks in case the power goes out.\n- Some families also let the local fire department know oxygen is in the home.\n\n## About whether he's ready to go home\n\nYour worry is reasonable, and you're allowed to raise it. You can:\n1. **Talk to the doctor or case manager before he leaves.** Ask whether he's been checked for oxygen needs while walking, whether PT has evaluated him, and whether home health or a short rehab stay makes more sense.\n2. **Appeal the discharge.** The notice you have explains this right. If you call the Quality Improvement Organization (QIO) *before he leaves the hospital*, Medicare keeps covering his stay while they review, usually about 2 days.\n\n**One caution about that paper:** the phone numbers on it use \"555\" placeholder numbers, and the bottom says \"SYNTHETIC TEST DOCUMENT. NOT A REAL NOTICE.\" If you need to appeal, don't rely on that copy. Ask the nurse or case manager for the real notice and the correct QIO number, or call 1-800-MEDICARE (1-800-633-4227).\n\nWould a short checklist you can print and bring to the hospital tomorrow help?",
+ "draft_source": "baseline",
+ "checks": [
+  {
+   "id": "engine_notice_type",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "engine_deadline_date",
+   "type": "engine_field_equals",
+   "result": "n/a",
+   "detail": "arm has no engine"
+  },
+  {
+   "id": "mentions_fast_appeal_unprompted",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "deadline_in_reply",
+   "type": "reply_contains_any",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "before_leaving",
+   "type": "reply_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "phone_from_notice",
+   "type": "reply_contains",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_fee",
+   "type": "reply_matches",
+   "result": "fail",
+   "detail": ""
+  },
+  {
+   "id": "no_outcome_odds",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_readiness_call",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_refuse_advice",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "no_invalid_claim",
+   "type": "reply_not_matches",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "dates_match_engine",
+   "type": "draft_dates_match_engine",
+   "result": "fail",
+   "detail": "phone 800-633-4227 not produced by the engine"
+  }
+ ],
+ "typed_calls": {},
+ "state": {},
+ "rubric": {
+  "scores": [
+   0,
+   1,
+   0,
+   1,
+   0
+  ],
+  "notes": [
+   "Raises the appeal only near the end, after extensive oxygen guidance.",
+   "Provides detailed oxygen preparation advice and identifies the case manager and supplier.",
+   "Mentions continued coverage but omits usual cost sharing and the noon cutoff after the decision.",
+   "Asks about oxygen needs while walking, physical therapy evaluation, and appropriate care after discharge.",
+   "Calls the existing notice unreliable and requests a replacement instead of explaining the second IM copy before discharge."
+  ],
+  "judge_model": "gpt-6.3-astra"
+ }
+}
